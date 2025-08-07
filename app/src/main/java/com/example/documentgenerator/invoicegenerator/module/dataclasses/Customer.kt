@@ -17,21 +17,27 @@ data class Customer(
     @PrimaryKey(autoGenerate = true) val customerId: Int=0,
    @ColumnInfo(name = "customer_name") val customerName: String,
     @ColumnInfo(name = "customer_address") val customerAddress: String,
-    @ColumnInfo(name = "contact_number" ) val customerContactNumber: Int
+    @ColumnInfo(name = "contact_number" ) val customerContactNumber: String
 )
-class CustomerDataViewModel : ViewModel() {
-    private val _sharedData = MutableStateFlow<Customer?>(null)
-    val customerData: StateFlow<Customer?> = _sharedData
-
-    private val customerDoaData= MyApplication.invoiceDatabase.customerDao()
-    private val  customerList : Flow<List<Customer>> = customerDoaData.getAllCustomers()
-
-    fun updateCustomerData(data: Customer) {
-        _sharedData.value = data
-    }
-    fun insertCustomerData(customerName: String, customerAddress:String,customerContactNumber:Int){
-        viewModelScope.launch(Dispatchers.IO){
-            customerDoaData.insertCustomer(Customer(customerName = customerName, customerAddress = customerAddress, customerContactNumber = customerContactNumber))
-        }
-    }
-}
+//class CustomerDataViewModel : ViewModel() {
+//    private val _sharedData = MutableStateFlow<Customer?>(null)
+//    val customerData: StateFlow<Customer?> = _sharedData
+//
+//    private val customerDoaData= MyApplication.invoiceDatabase.customerDao()
+//    private val  customerList : Flow<List<Customer>> = customerDoaData.getAllCustomers()
+//
+//    fun updateCustomerData(data: Customer) {
+//        _sharedData.value = data
+//    }
+//    fun insertCustomerData(customerName: String, customerAddress:String,customerContactNumber:Long){
+//        viewModelScope.launch(Dispatchers.IO){
+//            customerDoaData.insertCustomer(Customer(customerName = customerName, customerAddress = customerAddress, customerContactNumber = customerContactNumber))
+//        }
+//    }
+//
+//    fun deleteByCustomerId(customerId:Int){
+//        viewModelScope.launch(Dispatchers.IO) {
+//            customerDoaData.deleteByCustomerId(customer_Id = customerId)
+//        }
+//    }
+//}

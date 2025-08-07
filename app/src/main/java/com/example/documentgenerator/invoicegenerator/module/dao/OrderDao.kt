@@ -6,11 +6,12 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Order
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface OrderDao {
     @Query("SELECT * FROM `order`")
-    fun getAllOrders():List<Order>
+    fun getAllOrders(): Flow<List<Order>>
 
     @Query("SELECT * FROM `order` WHERE orderId LIKE :orderId")
     fun loadOrderById(orderId: IntArray) :List<Order>
@@ -19,7 +20,7 @@ interface OrderDao {
     fun loadOrderByCustomerName(customer_name: String):Order
 
     @Insert
-    fun insetAllOrders(vararg orders :Order)
+    fun insetOrder( orders :Order)
 
     @Delete
     fun delete( order : Order)

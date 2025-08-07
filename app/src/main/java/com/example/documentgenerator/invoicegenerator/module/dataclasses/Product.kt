@@ -9,17 +9,17 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Entity(tableName = "product")
 data class Product(
-  @PrimaryKey  val productId: Int,
+  @PrimaryKey(autoGenerate = true) val productId: Int=0,
     @ColumnInfo(name = "product_name") val productName: String,
    @ColumnInfo(name = "description") val productDescription: String,
-   @ColumnInfo(name = "price") val price: Int,
-   @ColumnInfo(name = "product_quantity") val productQuantity: Int
+   @ColumnInfo(name = "price") val price: Float,
+   @ColumnInfo(name = "product_quantity") val productQuantity: Long
 )
-class ProductDataViewModel : ViewModel() {
-    private val _sharedData = MutableStateFlow<Product?>(null)
-    val productData: StateFlow<Product?> = _sharedData
-
-    fun updateProductData(data: Product) {
-        _sharedData.value = data
-    }
-}
+//class ProductDataViewModel : ViewModel() {
+//    private val _sharedData = MutableStateFlow<Product?>(null)
+//    val productData: StateFlow<Product?> = _sharedData
+//
+//    fun updateProductData(data: Product) {
+//        _sharedData.value = data
+//    }
+//}

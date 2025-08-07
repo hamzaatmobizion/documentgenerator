@@ -16,35 +16,39 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @Entity(tableName = "company")
-data class Company(@PrimaryKey(autoGenerate = true) var companyId: Int = 0,@ColumnInfo(name = "company_name") var companyName: String)
+data class Company(
+    @PrimaryKey(autoGenerate = true) var companyId: Int = 0,
+    @ColumnInfo(name = "company_name") var companyName: String,
+    @ColumnInfo(name = "company_address") var companyAddress: String
+)
 
-class CompanyDataViewModel : ViewModel() {
-    private val _sharedData = MutableStateFlow<Company?>(null)
-    val companyData: StateFlow<Company?> = _sharedData
-
-    val companydata= MyApplication.invoiceDatabase.companyDao()
-
-//    val companyList: StateFlow<List<Company>> = companydata.getAllCompanies()
-//        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-
-    fun updateCompanyData(data: Company) {
-        _sharedData.value = data
-    }
-
-    fun insertCompanyData(companyName: String){
-        viewModelScope.launch(Dispatchers.IO){
-//            val existing = companydata.getCompanyByName(companyName)
+//class CompanyDataViewModel : ViewModel() {
+//    private val _sharedData = MutableStateFlow<Company?>(null)
+//    val companyData: StateFlow<Company?> = _sharedData
 //
-//            if (existing == null) {
-
-            companydata.insertCompany(Company(companyName = companyName))
-//            }
-        }
-    }
-    fun deleteCompanyData(companyId: Int ,companyName: String){
-        viewModelScope.launch(Dispatchers.IO) {
-            companydata.delete(Company(companyId = companyId, companyName = companyName))
-        }
-    }
-
-}
+//    val companydata= MyApplication.invoiceDatabase.companyDao()
+//
+////    val companyList: StateFlow<List<Company>> = companydata.getAllCompanies()
+////        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+//
+//    fun updateCompanyData(data: Company) {
+//        _sharedData.value = data
+//    }
+//
+//    fun insertCompanyData(companyName: String){
+//        viewModelScope.launch(Dispatchers.IO){
+////            val existing = companydata.getCompanyByName(companyName)
+////
+////            if (existing == null) {
+//
+//            companydata.insertCompany(Company(companyName = companyName))
+////            }
+//        }
+//    }
+//    fun deleteCompanyData(companyId: Int ,companyName: String){
+//        viewModelScope.launch(Dispatchers.IO) {
+//            companydata.delete(Company(companyId = companyId, companyName = companyName))
+//        }
+//    }
+//
+//}

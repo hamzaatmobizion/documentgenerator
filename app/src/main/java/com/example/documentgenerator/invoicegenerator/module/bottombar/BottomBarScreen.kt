@@ -1,5 +1,7 @@
 package com.example.documentgenerator.invoicegenerator.module.bottombar
 
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,33 +29,46 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.documentgenerator.invoicegenerator.module.dataclasses.CompanyDataViewModel
-import com.example.documentgenerator.invoicegenerator.module.dataclasses.CustomerDataViewModel
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.NavItems
-import com.example.documentgenerator.invoicegenerator.module.dataclasses.ProductDataViewModel
+import com.example.documentgenerator.invoicegenerator.module.navigation.ContentScreens
+import com.example.documentgenerator.invoicegenerator.module.navigation.MainScreensNavigation
+import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
+import com.example.documentgenerator.invoicegenerator.module.screens.AddCompanyScreen
+import com.example.documentgenerator.invoicegenerator.module.screens.AddCustomerScreen
+import com.example.documentgenerator.invoicegenerator.module.screens.AddProductScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CompanyScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CustomerScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.OrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.ProductScreen
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderDataViewModel
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
 
 @Composable
-fun BottomBarScreen(customerDataViewModel: CustomerDataViewModel,companyDataViewModel: CompanyDataViewModel, productDataViewModel: ProductDataViewModel) {
-//    val customerDataViewModel: CustomerDataViewModel = viewModel()
-//    val companyDataViewModel: CompanyDataViewModel = viewModel()
-//    val productDataViewModel: ProductDataViewModel = viewModel()
-    val navigationList= listOf(
-        NavItems("Order", Icons.Filled.ShoppingCart, Icons.Outlined.ShoppingCart),
-        NavItems("Products", Icons.Filled.Share, Icons.Outlined.Share),
-        NavItems("Customer", Icons.Filled.Person, Icons.Outlined.Person),
-        NavItems("Companies", Icons.Filled.Home, Icons.Outlined.Home),
+fun BottomBarScreen(
+    customerDataViewModel: CustomerDataViewModel,
+    companyDataViewModel: CompanyDataViewModel,
+    productDataViewModel: ProductDataViewModel,
+    orderDataViewModel: OrderDataViewModel
+) {
+    val navigationList = listOf(
+        NavItems("Order", Icons.Filled.ShoppingCart, Icons.Outlined.ShoppingCart, NavigationRoutes.ordersScreen),
+        NavItems("Products", Icons.Filled.Share, Icons.Outlined.Share, NavigationRoutes.productsScreen),
+        NavItems("Customer", Icons.Filled.Person, Icons.Outlined.Person, NavigationRoutes.customersScreen),
+        NavItems("Companies", Icons.Filled.Home, Icons.Outlined.Home, NavigationRoutes.companiesScreen),
     )
     var selectedIndex by remember { mutableStateOf(0) }
+    val context = LocalContext.current
+    val navController = rememberNavController()
 
-    Scaffold (
+    Scaffold(
 
         bottomBar = {
             NavigationBar {
@@ -62,51 +77,88 @@ fun BottomBarScreen(customerDataViewModel: CustomerDataViewModel,companyDataView
                         selected = selectedIndex == index,
                         onClick = {
                             selectedIndex = index
+
                         },
                         icon = {
-                            Icon(imageVector = if (index==selectedIndex){
-                                navItems.selectedIcon
-                            }else{
-                                navItems.unSelectedIcon
-                            }, contentDescription = "icon")
+                            Icon(
+                                imageVector = if (index == selectedIndex) {
+                                    navItems.selectedIcon
+                                } else {
+                                    navItems.unSelectedIcon
+                                }, contentDescription = "icon"
+                            )
                         },
 
-                        label = { Text(navItems.label)  },
+                        label = { Text(navItems.label) },
                     )
                 }
 
             }
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { }) {
+            FloatingActionButton(onClick = {
 
-            Icon(
-                Icons.Filled.Add,
-                contentDescription = "floating_action_button",
+                when(selectedIndex){
+                    1-> navController.navigate(NavigationRoutes.AddProductScreen)
+                    2-> navController.navigate(NavigationRoutes.AddCustomerScreen)
+                    3-> navController.navigate(NavigationRoutes.AddCompanyScreen)
+
+                }
+
+            }) {
+
+                Icon(
+                    Icons.Filled.Add,
+                    contentDescription = "floating_action_button",
 //                modifier = Modifier
 //                    .background(color = Color.Cyan),
 
-            )
+                )
             }
 
         },
 
 
+        ) { innerPadding ->
 
-
-    ){innerPadding->
-
-        ContentScreens(modifier = Modifier.padding(innerPadding), selectedIndex, customerDataViewModel = customerDataViewModel, companyDataViewModel = companyDataViewModel, productDataViewModel = productDataViewModel)
+        ContentScreens(
+            navController,
+            modifier = Modifier.padding(paddingValues = innerPadding),
+            selectedIndex,
+            customerDataViewModel = customerDataViewModel,
+            companyDataViewModel = companyDataViewModel,
+            productDataViewModel = productDataViewModel,
+            orderDataViewModel = orderDataViewModel
+        )
 
     }
 }
 
-@Composable
-fun ContentScreens(modifier: Modifier = Modifier, selectedIndex:Int,  customerDataViewModel: CustomerDataViewModel,companyDataViewModel: CompanyDataViewModel, productDataViewModel: ProductDataViewModel){
-    when(selectedIndex){
-        0-> OrderScreen(modifier,customerDataViewModel , companyDataViewModel, productDataViewModel)
-        1-> ProductScreen(modifier, productDataViewModel)
-        2-> CustomerScreen(modifier,customerDataViewModel)
-        3-> CompanyScreen(modifier, companyDataViewModel)
-    }
-}
+
+
+
+
+
+//@Composable
+//fun ContentScreens(
+//    modifier: Modifier = Modifier,
+//    selectedIndex: Int,
+//    customerDataViewModel: CustomerDataViewModel,
+//    companyDataViewModel: CompanyDataViewModel,
+//    productDataViewModel: ProductDataViewModel,
+//    orderDataViewModel: OrderDataViewModel
+//) {
+//    when (selectedIndex) {
+//        0 -> OrderScreen(
+//            modifier,
+//            customerDataViewModel,
+//            companyDataViewModel,
+//            productDataViewModel,
+//            orderDataViewModel
+//        )
+//
+//        1 -> ProductScreen(modifier, productDataViewModel)
+//        2 -> CustomerScreen(modifier, customerDataViewModel)
+//        3 -> CompanyScreen(modifier, companyDataViewModel)
+//    }
+//}
