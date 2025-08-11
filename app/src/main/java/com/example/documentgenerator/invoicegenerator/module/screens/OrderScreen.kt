@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,12 +16,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Order
+import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderDataViewModel
@@ -65,25 +70,32 @@ fun OrderScreen(
 
     val order =
         if (company != null && customer != null && product != null) {
-        Order(
-            orderId = 3,
-            companyName = company.companyName,
-            customerId = customer.customerId,
-            customerName = customer.customerName,
-            productName = product.productName,
-            productId = product.productId,
-            quantity = product.productQuantity
-        )
-} else {
-    null
+            Order(
+                orderId = 3,
+                companyName = company.companyName,
+                customerId = customer.customerId,
+                customerName = customer.customerName,
+                productName = product.productName,
+                productId = product.productId,
+                quantity = product.productQuantity
+            )
+        } else {
+            null
         }
 
 
     if (order != null) {
-        orderDataViewModel.insertOrder(companyName = order.companyName, customerId = order.customerId, customerName = order.customerName, productName = order.productName, productId = order.productId, quantity = order.quantity )
+        orderDataViewModel.insertOrder(
+            companyName = order.companyName,
+            customerId = order.customerId,
+            customerName = order.customerName,
+            productName = order.productName,
+            productId = order.productId,
+            quantity = order.quantity
+        )
     }
 
-
+    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -98,11 +110,21 @@ fun OrderScreen(
 //        Text("Product Id: ${order?.productId}")
 //        Text("Quantity: ${order?.quantity}")
 
-        Text("Orders List", fontSize = 20.sp, fontWeight = FontWeight.Bold )
-        LazyColumn(modifier = Modifier
-            .fillMaxSize()
-            .padding(start = 20.dp, end = 20.dp)){
-            items(getOrdersList){orders->
+        Text(
+            "Orders List",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 20.dp, bottom = 20.dp),
+            textAlign = TextAlign.Center
+        )
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(start = 20.dp, end = 20.dp)
+        ) {
+            items(getOrdersList) { orders ->
 
                 Text("Order Id: ${orders.orderId}")
                 Text("Company Name: ${orders.companyName}")

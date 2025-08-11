@@ -16,7 +16,7 @@ class CustomerDataViewModel : ViewModel() {
 
     private val customerDoaData = MyApplication.invoiceDatabase.customerDao()
 
-    fun updateSelectedCustomer(customer: Customer?){
+    fun updateSelectedCustomer(customer: Customer?) {
         _sharedData.value = customer
     }
 
@@ -47,9 +47,10 @@ class CustomerDataViewModel : ViewModel() {
         }
     }
 
-    fun getCustomerById(customerID: Int): Flow<Customer>{
+    fun getCustomerById(customerID: Int): Flow<Customer> {
         return customerDoaData.getCustomerById(customer_id = customerID)
     }
+
     fun getCustomerByName(customerName: String) {
         viewModelScope.launch(Dispatchers.IO) {
             customerDoaData.findCustomerByName(customerName = customerName)

@@ -68,4 +68,14 @@ dependencies {
     implementation ("androidx.compose.runtime:runtime-livedata:1.6.1")
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
     implementation ("androidx.navigation:navigation-compose:2.4.0-alpha10")
+    // animation
+    implementation("com.google.accompanist:accompanist-navigation-animation:0.33.2-alpha") // or latest
+    implementation ("androidx.compose.ui:ui:1.5.0") // or later
+
+    implementation("com.google.accompanist:accompanist-systemuicontroller:0.35.0-alpha") // use latest
+    implementation("androidx.compose.foundation:foundation:1.6.0") // or latest stable
+    implementation("androidx.compose.material:material-icons-extended:1.6.0") // or latest version
+
+
+
 }

@@ -14,7 +14,7 @@ class CompanyDataViewModel : ViewModel() {
     private val _sharedData = MutableStateFlow<Company?>(null)
     val companyData: StateFlow<Company?> = _sharedData
 
-    val companyDaoData= MyApplication.invoiceDatabase.companyDao()
+    val companyDaoData = MyApplication.invoiceDatabase.companyDao()
 
     fun updateSelectedCompany(company: Company?) {
         _sharedData.value = company
@@ -28,52 +28,65 @@ class CompanyDataViewModel : ViewModel() {
 //        _sharedData.value = data
 //    }
 
-    fun insertCompanyData(companyName: String, companyAddress:String){
-        viewModelScope.launch(Dispatchers.IO){
+    fun insertCompanyData(companyName: String, companyAddress: String) {
+        viewModelScope.launch(Dispatchers.IO) {
 //            val existing = companydata.getCompanyByName(companyName)
 //
 //            if (existing == null) {
 
-            companyDaoData.insertCompany(Company(companyName = companyName, companyAddress = companyAddress))
+            companyDaoData.insertCompany(
+                Company(
+                    companyName = companyName,
+                    companyAddress = companyAddress
+                )
+            )
 //            }
         }
     }
 
-    fun getByCompanyName(companyName:String){
+    fun getByCompanyName(companyName: String) {
         viewModelScope.launch(Dispatchers.IO) {
             companyDaoData.getCompanyByName(company_name = companyName)
 
         }
     }
 
-    fun getCompanyById(companyID:Int): Flow<Company>{
+    fun getCompanyById(companyID: Int): Flow<Company> {
         return companyDaoData.getCompanyById(companyId = companyID)
     }
 
-    fun getAllCompanies():Flow<List<Company>>{
+    fun getAllCompanies(): Flow<List<Company>> {
         return companyDaoData.getAllCompanies()
 
     }
-    fun deleteCompanyData(companyId: Int ,companyName: String, companyAddress:String){
+
+    fun deleteCompanyData(companyId: Int, companyName: String, companyAddress: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            companyDaoData.delete(Company(companyId = companyId, companyName = companyName, companyAddress = companyAddress))
+            companyDaoData.delete(
+                Company(
+                    companyId = companyId,
+                    companyName = companyName,
+                    companyAddress = companyAddress
+                )
+            )
         }
     }
 
-    fun deleteByCompanyName(companyName: String){
+    fun deleteByCompanyName(companyName: String) {
         viewModelScope.launch(Dispatchers.IO) {
             companyDaoData.deleteByCompanyName(companyName)
 
         }
     }
-    fun deleteItemRow(companyId: Int){
+
+    fun deleteItemRow(companyId: Int) {
         viewModelScope.launch(Dispatchers.IO) {
             companyDaoData.deleteItem(companyId = companyId)
         }
     }
 
-    fun updateCompanyData(companyId: Int, companyName: String, companyAddress:String){
-        viewModelScope.launch (Dispatchers.IO){
+    fun updateCompanyData(companyId: Int, companyName: String, companyAddress: String) {
+        viewModelScope.launch(Dispatchers.IO) {
             companyDaoData.updateCompanyData(companyId, companyName, companyAddress)
         }
     }

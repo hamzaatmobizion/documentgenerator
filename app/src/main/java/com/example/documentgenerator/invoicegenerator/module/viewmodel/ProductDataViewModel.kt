@@ -16,8 +16,8 @@ class ProductDataViewModel : ViewModel() {
 
     val productDaoData = MyApplication.invoiceDatabase.productDao()
 
-    fun updateSelectedProduct(product: Product?){
-        _sharedData.value= product
+    fun updateSelectedProduct(product: Product?) {
+        _sharedData.value = product
     }
 
 //    fun updateProductData(data: Product) {
@@ -41,7 +41,8 @@ class ProductDataViewModel : ViewModel() {
             )
         }
     }
-    fun getProductById(productID: Int): Flow<Product>{
+
+    fun getProductById(productID: Int): Flow<Product> {
         return productDaoData.getProductById(product_id = productID)
     }
 
@@ -53,7 +54,10 @@ class ProductDataViewModel : ViewModel() {
 
     fun getProductByIdAndName(productId: Int, productName: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            productDaoData.loadProductByIdAndName(product_id = productId, product_name = productName)
+            productDaoData.loadProductByIdAndName(
+                product_id = productId,
+                product_name = productName
+            )
 
         }
     }

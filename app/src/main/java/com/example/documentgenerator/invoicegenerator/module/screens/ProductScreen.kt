@@ -1,5 +1,6 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,23 +20,40 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Product
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
+import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.ProductsRowDesign
+import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
 
 @Composable
-fun ProductScreen (navController: NavController,parentNavController: NavController,modifier: Modifier, productDataViewModel: ProductDataViewModel){
-    val product= Product(24, "Bike", "70cc bike", 165000f, 33)
-    val updatedProduct= Product(productName =  "updated_Bike", productDescription = "70cc bike_Updated", price = 84732f, productQuantity = 10)
-    val productsList by productDataViewModel.getAllProducts().collectAsStateWithLifecycle(emptyList())
+fun ProductScreen(
+    navController: NavController,
+    parentNavController: NavController,
+    modifier: Modifier,
+    productDataViewModel: ProductDataViewModel
+) {
+    val product = Product(24, "Bike", "70cc bike", 165000f, 33)
+    val updatedProduct = Product(
+        productName = "updated_Bike",
+        productDescription = "70cc bike_Updated",
+        price = 84732f,
+        productQuantity = 10
+    )
+    val productsList by productDataViewModel.getAllProducts()
+        .collectAsStateWithLifecycle(emptyList())
 //    LaunchedEffect(Unit) {
 //        productDataViewModel.updateProductData(product)
 
@@ -47,11 +65,14 @@ fun ProductScreen (navController: NavController,parentNavController: NavControll
 //    ) // working correct
 
 //    }
+    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxSize()
-    ){
+        modifier = modifier
+            .fillMaxSize()
+            .background(color = colorResource(R.color.main_color))
+    ) {
 
 //        Text(text = "Product Screen", fontSize = 20.sp)
 //    Text(text = "Product Id: ${product.productId}")
@@ -60,12 +81,37 @@ fun ProductScreen (navController: NavController,parentNavController: NavControll
 //    Text(text = "Product Price: ${product.price}")
 //    Text(text = "Product Quantity: ${product.productQuantity}")
 
-        Text("Product List", fontSize = 20.sp, fontWeight = FontWeight.Bold  )
+        Text(
+            stringResource(R.string.products_list),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            color = colorResource(R.color.text_color),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 20.dp, bottom = 20.dp),
+            textAlign = TextAlign.Center
+        )
 
-        LazyColumn (modifier = Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp)){
-            items(productsList){products->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = colorResource(R.color.background_color))
+                .padding(start = 10.dp, end = 10.dp)
+        ) {
+            items(productsList.reversed()) { products ->
 //                Text(text = "Product Id: ${products.productId}")
 //                Text(text = "Product Name: ${products.productName}")
+                Spacer(modifier = Modifier.height(10.dp))
+                ProductsRowDesign(
+                    productName = products.productName,
+                    productDescription = products.productDescription,
+                    productPrice = products.price,
+                    productQuantity = products.productQuantity,
+                    onClick = {
+                        parentNavController.navigate(NavigationRoutes.AddProductScreen + "/${products.productId}")
+                    })
+                Spacer(modifier = Modifier.height(10.dp))
+                /*
                 Text(buildAnnotatedString { withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)){
                     append("Product Name: ")
                 }
@@ -104,6 +150,7 @@ fun ProductScreen (navController: NavController,parentNavController: NavControll
                     }) { Text("Edit") }
                 }
                 Spacer(modifier = Modifier.height(20.dp))
+                */
             }
         }
     }

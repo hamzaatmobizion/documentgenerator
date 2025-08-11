@@ -1,10 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_400">#D9BFFA</color>
+    <color name="purple_medium">#5B407E</color>
+    <color name="purple_dark">#6B4F8C</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
+
+    <color name="blue_text">#3F51B5</color>
     <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_400">#03BDAC</color>
+    <color name="teal_50">#9CF6ED</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
+
+    <color name="dark_grey">#1F1F1F</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="light_grey">#CECCCC</color>
+    <color name="green_shade">#106A5F</color>
+    <color name="light_green_shade">#017163</color>
+    <color name="orange_shade">#E48B08</color>
+    <color name="dark_orange_shade">#F2940C</color>
+
+    <color name="main_color">#2A2929</color>
+    <color name="background_color">#7FBEF0</color>
+    <color name="text_color">#F8F7F5</color>
+    <color name="delete_button_color">#FF0000</color>
+
+
 </resources>
