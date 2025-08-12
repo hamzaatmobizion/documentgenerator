@@ -128,7 +128,10 @@ fun AddProductScreen(
 
                 },
                 label = {
-                    Text(stringResource(R.string.product_name), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.product_name),
+                        color = colorResource(R.color.text_color)
+                    )
                 }, maxLines = 1,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
@@ -151,7 +154,10 @@ fun AddProductScreen(
 
                 },
                 label = {
-                    Text(stringResource(R.string.product_description), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.product_description),
+                        color = colorResource(R.color.text_color)
+                    )
                 }, maxLines = 1,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
@@ -177,7 +183,7 @@ fun AddProductScreen(
                         color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-                colors =TextFieldDefaults.colors(
+                colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
                     unfocusedContainerColor = colorResource(R.color.main_color),
                     focusedTextColor = colorResource(R.color.text_color),
@@ -186,7 +192,7 @@ fun AddProductScreen(
                     unfocusedIndicatorColor = colorResource(R.color.main_color),
                     cursorColor = colorResource(R.color.text_color)
 
-                ) ,
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp), placeholder = {
@@ -199,7 +205,10 @@ fun AddProductScreen(
                     productQuantity = it
                 },
                 label = {
-                    Text(stringResource(R.string.product_quantity), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.product_quantity),
+                        color = colorResource(R.color.text_color)
+                    )
                 }, maxLines = 1,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
@@ -263,7 +272,10 @@ fun AddProductScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = colorResource(R.color.main_color))
                 ) {
-                    Text(text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add), color = colorResource(R.color.text_color))
+                    Text(
+                        text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add),
+                        color = colorResource(R.color.text_color)
+                    )
                 }
 //            Spacer(modifier = Modifier.width(20.dp))
                 if (isEditing) {

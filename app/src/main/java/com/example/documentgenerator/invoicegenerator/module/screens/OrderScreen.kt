@@ -1,6 +1,7 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -10,13 +11,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -25,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Order
+import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.OrdersRowDesign
 import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
@@ -99,7 +104,9 @@ fun OrderScreen(
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
+            .background(color = colorResource(R.color.main_color))
     ) {
 //        Text("Order Screen", fontSize = 20.sp)
 //        Text("Order Id: ${order?.orderId}")
@@ -111,7 +118,8 @@ fun OrderScreen(
 //        Text("Quantity: ${order?.quantity}")
 
         Text(
-            "Orders List",
+            stringResource(R.string.orders_list),
+            color = colorResource(R.color.text_color),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -122,18 +130,35 @@ fun OrderScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 20.dp, end = 20.dp)
+//                .background(color = colorResource(R.color.main_color))
+//                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
+                .background(color = colorResource(R.color.background_color))
+                .padding(start = 10.dp, end = 10.dp)
         ) {
-            items(getOrdersList) { orders ->
-
-                Text("Order Id: ${orders.orderId}")
-                Text("Company Name: ${orders.companyName}")
-                Text("Customer Id: ${orders.customerId}")
-                Text("Customer Name: ${orders.customerName}")
-                Text("Product Name: ${orders.productName}")
-                Text("Product Id: ${orders.productId}")
-                Text("Quantity: ${orders.quantity}")
-                Spacer(modifier = Modifier.height(20.dp))
+            items(getOrdersList.reversed()) { orders ->
+                Spacer(modifier = Modifier
+                    .fillMaxWidth()
+                    .height(10.dp))
+                OrdersRowDesign(
+                    orderId = orders.orderId,
+                    companyName = orders.companyName,
+                    customerId = orders.customerId,
+                    customerName = orders.customerName,
+                    productId = orders.productId,
+                    productName = orders.productName,
+                    quantity = orders.quantity
+                )
+                Spacer(modifier = Modifier
+                    .fillMaxWidth()
+                    .height(10.dp))
+//                Text("Order Id: ${orders.orderId}")
+//                Text("Company Name: ${orders.companyName}")
+//                Text("Customer Id: ${orders.customerId}")
+//                Text("Customer Name: ${orders.customerName}")
+//                Text("Product Name: ${orders.productName}")
+//                Text("Product Id: ${orders.productId}")
+//                Text("Quantity: ${orders.quantity}")
+//                Spacer(modifier = Modifier.height(20.dp))
             }
         }
     }

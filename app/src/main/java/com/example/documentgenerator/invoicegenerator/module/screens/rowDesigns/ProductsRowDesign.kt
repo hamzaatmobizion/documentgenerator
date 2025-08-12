@@ -21,9 +21,141 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.documentgenerator.R
+
+/*
+//@Composable
+//fun ProductsRowDesign(
+//    modifier: Modifier = Modifier,
+//    productName: String,
+//    productDescription: String,
+//    productPrice: Float,
+//    productQuantity: Long,
+//    onClick: () -> Unit
+//) {
+//    Card(
+//        modifier = Modifier
+//            .fillMaxWidth()
+////        .background(color = colorResource(R.color.dark_orange_shade))
+//            .clickable { onClick() },
+//        elevation = CardDefaults.elevatedCardElevation(5.dp),
+//        shape = RoundedCornerShape(10.dp),
+//    ) {
+//        Row(
+//            verticalAlignment = Alignment.CenterVertically,
+//            horizontalArrangement = Arrangement.Start,
+//            modifier = Modifier
+//                .background(color = colorResource(R.color.main_color))
+//                .padding(8.dp)
+//                .fillMaxWidth()
+//        ) {
+//            Box {
+//                Column(
+//                    horizontalAlignment = Alignment.Start,
+//                    verticalArrangement = Arrangement.Center
+//                ) {
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.product_name_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            productName,
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//
+//                    }
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Spacer(
+//                        modifier = Modifier
+//                            .height(1.dp)
+//                            .fillMaxWidth()
+//                            .background(
+//                                color = colorResource(
+//                                    R.color.background_color
+//                                )
+//                            )
+//                    )
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.product_description_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            productDescription,
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//                    }
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Spacer(
+//                        modifier = Modifier
+//                            .height(1.dp)
+//                            .fillMaxWidth()
+//                            .background(
+//                                color = colorResource(
+//                                    R.color.background_color
+//                                )
+//                            )
+//                    )
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.product_price_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            productPrice.toString(),
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//                    }
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Spacer(
+//                        modifier = Modifier
+//                            .height(1.dp)
+//                            .fillMaxWidth()
+//                            .background(
+//                                color = colorResource(
+//                                    R.color.background_color
+//                                )
+//                            )
+//                    )
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.product_quantity_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            productQuantity.toString(),
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
+*/
 
 @Composable
 fun ProductsRowDesign(
@@ -34,122 +166,131 @@ fun ProductsRowDesign(
     productQuantity: Long,
     onClick: () -> Unit
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-//        .background(color = colorResource(R.color.dark_orange_shade))
-            .clickable { onClick() },
-        elevation = CardDefaults.elevatedCardElevation(5.dp),
-        shape = RoundedCornerShape(10.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start,
+    Card(shape = RoundedCornerShape(10.dp),
+        elevation = CardDefaults.cardElevation(5.dp),
+        modifier = Modifier.clickable { onClick() }) {
+        Column(
             modifier = Modifier
-                .background(color = colorResource(R.color.main_color))
-                .padding(8.dp)
                 .fillMaxWidth()
+                .background(color = colorResource(R.color.main_color))
+                .padding(start = 10.dp, end = 10.dp)
         ) {
-            Box {
-                Column(
-                    horizontalAlignment = Alignment.Start,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Row {
-                        Text(
-                            stringResource(R.string.product_name_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            productName,
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Spacer(
-                        modifier = Modifier
-                            .height(1.dp)
-                            .fillMaxWidth()
-                            .background(
-                                color = colorResource(
-                                    R.color.background_color
-                                )
-                            )
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row {
-                        Text(
-                            stringResource(R.string.product_description_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            productDescription,
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Spacer(
-                        modifier = Modifier
-                            .height(1.dp)
-                            .fillMaxWidth()
-                            .background(
-                                color = colorResource(
-                                    R.color.background_color
-                                )
-                            )
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row {
-                        Text(
-                            stringResource(R.string.product_price_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            productPrice.toString(),
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Spacer(
-                        modifier = Modifier
-                            .height(1.dp)
-                            .fillMaxWidth()
-                            .background(
-                                color = colorResource(
-                                    R.color.background_color
-                                )
-                            )
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row {
-                        Text(
-                            stringResource(R.string.product_quantity_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            productQuantity.toString(),
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-                    }
-                }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Row {
+                Text(
+                    stringResource(R.string.product_name_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    productName,
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
             }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(color = colorResource(R.color.background_color))
+            )
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+
+            Row {
+                Text(
+                    stringResource(R.string.product_description_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    productDescription,
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
+            }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(color = colorResource(R.color.background_color))
+            )
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Row {
+                Text(
+                    stringResource(R.string.product_price_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    "$productPrice",
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
+            }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(color = colorResource(R.color.background_color))
+            )
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Row {
+                Text(
+                    stringResource(R.string.product_quantity_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    "$productQuantity",
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
+            }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
         }
+
     }
 }

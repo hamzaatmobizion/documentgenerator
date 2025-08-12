@@ -124,7 +124,10 @@ fun AddCustomerScreen(
 
                 },
                 label = {
-                    Text(stringResource(R.string.customer_name), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.customer_name),
+                        color = colorResource(R.color.text_color)
+                    )
                 },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
@@ -146,7 +149,10 @@ fun AddCustomerScreen(
 
                 },
                 label = {
-                    Text(stringResource(R.string.customer_address), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.customer_address),
+                        color = colorResource(R.color.text_color)
+                    )
                 }, colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),
                     unfocusedContainerColor = colorResource(R.color.main_color),
@@ -156,7 +162,7 @@ fun AddCustomerScreen(
                     unfocusedIndicatorColor = colorResource(R.color.main_color),
                     cursorColor = colorResource(R.color.text_color),
 
-                ), modifier = Modifier
+                    ), modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp), maxLines = 1
             )
@@ -167,7 +173,10 @@ fun AddCustomerScreen(
 
                 },
                 label = {
-                    Text(stringResource(R.string.customer_contact_number), color = colorResource(R.color.text_color))
+                    Text(
+                        stringResource(R.string.customer_contact_number),
+                        color = colorResource(R.color.text_color)
+                    )
                 },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = colorResource(R.color.background_color),

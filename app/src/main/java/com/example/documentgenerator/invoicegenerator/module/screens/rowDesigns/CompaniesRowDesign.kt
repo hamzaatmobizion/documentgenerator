@@ -34,6 +34,81 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.documentgenerator.R
 
+/*
+//@Composable
+//fun CompaniesRowDesign(
+//    modifier: Modifier = Modifier,
+//    companyName: String,
+//    companyAddress: String,
+//    onClick: () -> Unit
+//) {
+//    Card(
+//        elevation = CardDefaults.elevatedCardElevation(5.dp),
+//        shape = RoundedCornerShape(10.dp),
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .clickable { onClick() }) {
+//        Row(
+//            verticalAlignment = Alignment.CenterVertically,
+//            horizontalArrangement = Arrangement.Start,
+//            modifier = modifier
+//                .background(color = colorResource(R.color.main_color))
+//                .padding(8.dp)
+//                .fillMaxWidth()
+//        ) {
+//            Box {
+//                Column(
+//                    horizontalAlignment = Alignment.Start,
+//                    verticalArrangement = Arrangement.Center
+//                ) {
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.company_name_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            companyName,
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//
+//                    }
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Spacer(
+//                        modifier = Modifier
+//                            .height(1.dp)
+//                            .fillMaxWidth()
+//                            .background(
+//                                color = colorResource(
+//                                    R.color.background_color
+//                                )
+//                            )
+//                    )
+//                    Spacer(modifier = Modifier.height(4.dp))
+//                    Row {
+//                        Text(
+//                            stringResource(R.string.company_address_),
+//                            fontSize = 12.sp,
+//                            fontWeight = FontWeight.SemiBold,
+//                            color = colorResource(R.color.text_color)
+//                        )
+//                        Text(
+//                            companyAddress,
+//                            fontSize = 12.sp,
+//                            color = colorResource(R.color.text_color),
+//                            maxLines = 1
+//                        )
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
+*/
+
 
 @Composable
 fun CompaniesRowDesign(
@@ -42,68 +117,70 @@ fun CompaniesRowDesign(
     companyAddress: String,
     onClick: () -> Unit
 ) {
-    Card(
-        elevation = CardDefaults.elevatedCardElevation(5.dp),
-        shape = RoundedCornerShape(10.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() }) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start,
-            modifier = modifier
-                .background(color = colorResource(R.color.main_color))
-                .padding(8.dp)
+    Card(shape = RoundedCornerShape(10.dp),
+        elevation = CardDefaults.cardElevation(5.dp),
+        modifier = Modifier.clickable { onClick() }
+    ) {
+        Column(
+            modifier = Modifier
                 .fillMaxWidth()
+                .background(color = colorResource(R.color.main_color))
+                .padding(start = 10.dp, end = 10.dp)
         ) {
-            Box {
-                Column(
-                    horizontalAlignment = Alignment.Start,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Row {
-                        Text(
-                            stringResource(R.string.company_name_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            companyName,
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Spacer(
-                        modifier = Modifier
-                            .height(1.dp)
-                            .fillMaxWidth()
-                            .background(
-                                color = colorResource(
-                                    R.color.background_color
-                                )
-                            )
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row {
-                        Text(
-                            stringResource(R.string.company_address_),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorResource(R.color.text_color)
-                        )
-                        Text(
-                            companyAddress,
-                            fontSize = 12.sp,
-                            color = colorResource(R.color.text_color),
-                            maxLines = 1
-                        )
-                    }
-                }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Row {
+                Text(
+                    stringResource(R.string.company_name_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    companyName,
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
             }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(color = colorResource(R.color.background_color))
+            )
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
+            Row {
+                Text(
+                    stringResource(R.string.company_address_),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorResource(R.color.text_color)
+                )
+                Text(
+                    companyAddress,
+                    fontSize = 12.sp,
+                    color = colorResource(R.color.text_color),
+                    maxLines = 1
+                )
+            }
+            Spacer(
+                modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+            )
         }
     }
 }

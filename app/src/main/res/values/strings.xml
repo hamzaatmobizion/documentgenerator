@@ -35,4 +35,9 @@
     <string name="product_quantity_">"Product Quantity: "</string>
     <string name="edit_product_data">Edit Product Data</string>
     <string name="add_product_data">Add Product Data</string>
+    <string name="order_id_">"Order Id: "</string>
+    <string name="customer_id_">"Customer Id: "</string>
+    <string name="product_id_">"Product Id: "</string>
+    <string name="quantity_">"Quantity: "</string>
+    <string name="orders_list">Orders List</string>
 </resources>

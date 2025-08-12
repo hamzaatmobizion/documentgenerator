@@ -45,7 +45,7 @@ import com.example.documentgenerator.invoicegenerator.module.statusbarTransparen
 import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.StatusBarTransparent
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import kotlinx.coroutines.flow.firstOrNull
-
+/*
 //@Composable
 //fun AddCompanyScreen (navController: NavController, companyDataViewModel: CompanyDataViewModel){
 //    var companyName by remember { mutableStateOf("") }
@@ -145,7 +145,7 @@ import kotlinx.coroutines.flow.firstOrNull
 //        }
 //    }
 //}
-
+*/
 @Composable
 fun AddCompanyScreen(
     navController: NavController,
@@ -208,69 +208,81 @@ fun AddCompanyScreen(
             modifier = Modifier.padding(top = 50.dp, bottom = 20.dp),
             textAlign = TextAlign.Center
         )
-        Column (modifier = Modifier
-            .fillMaxSize()
-            .background(color = colorResource(R.color.background_color))){
-
-        OutlinedTextField(
-            value = companyName,
-            onValueChange = { companyName = it },
-            singleLine = true,
-            label = { Text(stringResource(R.string.company_name), color = colorResource(R.color.text_color)) },
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = colorResource(R.color.background_color),
-                unfocusedContainerColor = colorResource(R.color.main_color),
-                focusedTextColor = colorResource(R.color.text_color),
-                unfocusedTextColor = colorResource(R.color.text_color),
-                unfocusedIndicatorColor = colorResource(R.color.main_color),
-                focusedIndicatorColor = colorResource(R.color.main_color),
-                cursorColor = colorResource(R.color.text_color)
-            ),
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 10.dp, start = 20.dp, end = 20.dp)
-        )
-
-        OutlinedTextField(
-            value = companyAddress,
-            onValueChange = { companyAddress = it },
-            singleLine = true,
-            label = { Text(stringResource(R.string.company_address), color = colorResource(R.color.text_color)) },
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = colorResource(R.color.background_color),
-                unfocusedContainerColor = colorResource(R.color.main_color),
-                focusedTextColor = colorResource(R.color.text_color),
-                unfocusedTextColor = colorResource(R.color.text_color),
-                unfocusedIndicatorColor = colorResource(R.color.main_color),
-                focusedIndicatorColor = colorResource(R.color.main_color),
-                cursorColor = colorResource(R.color.text_color)
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 10.dp, start = 20.dp, end = 20.dp)
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 20.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
+                .fillMaxSize()
+                .background(color = colorResource(R.color.background_color))
         ) {
-            Button(
-                onClick = {
-                    hideKeyboard.clearFocus()
-                    if (companyName.isNotEmpty() && companyAddress.isNotEmpty()) {
-                        if (isEditing) {
-                            selectedCompany?.let {
-                                companyDataViewModel.updateCompanyData(
-                                    companyId = it.companyId,
-                                    companyName = companyName,
-                                    companyAddress = companyAddress
-                                )
+
+            OutlinedTextField(
+                value = companyName,
+                onValueChange = { companyName = it },
+                singleLine = true,
+                label = {
+                    Text(
+                        stringResource(R.string.company_name),
+                        color = colorResource(R.color.text_color)
+                    )
+                },
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = colorResource(R.color.background_color),
+                    unfocusedContainerColor = colorResource(R.color.main_color),
+                    focusedTextColor = colorResource(R.color.text_color),
+                    unfocusedTextColor = colorResource(R.color.text_color),
+                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+                    focusedIndicatorColor = colorResource(R.color.main_color),
+                    cursorColor = colorResource(R.color.text_color)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp, start = 20.dp, end = 20.dp)
+            )
+
+            OutlinedTextField(
+                value = companyAddress,
+                onValueChange = { companyAddress = it },
+                singleLine = true,
+                label = {
+                    Text(
+                        stringResource(R.string.company_address),
+                        color = colorResource(R.color.text_color)
+                    )
+                },
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = colorResource(R.color.background_color),
+                    unfocusedContainerColor = colorResource(R.color.main_color),
+                    focusedTextColor = colorResource(R.color.text_color),
+                    unfocusedTextColor = colorResource(R.color.text_color),
+                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+                    focusedIndicatorColor = colorResource(R.color.main_color),
+                    cursorColor = colorResource(R.color.text_color)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp, start = 20.dp, end = 20.dp)
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Button(
+                    onClick = {
+                        hideKeyboard.clearFocus()
+                        if (companyName.isNotEmpty() && companyAddress.isNotEmpty()) {
+                            if (isEditing) {
+                                selectedCompany?.let {
+                                    companyDataViewModel.updateCompanyData(
+                                        companyId = it.companyId,
+                                        companyName = companyName,
+                                        companyAddress = companyAddress
+                                    )
+                                }
+                            } else {
+                                companyDataViewModel.insertCompanyData(companyName, companyAddress)
                             }
-                        } else {
-                            companyDataViewModel.insertCompanyData(companyName, companyAddress)
-                        }
 //                    if (isEditing) {
 //                        companyDataViewModel.updateCompanyData(
 //                            companyId = selectedCompany!!.companyId,
@@ -284,42 +296,42 @@ fun AddCompanyScreen(
 //                        )
 //                    }
 
-                        companyDataViewModel.updateSelectedCompany(null)
-                        navController.navigate(NavigationRoutes.homeScreen + "/3") {
+                            companyDataViewModel.updateSelectedCompany(null)
+                            navController.navigate(NavigationRoutes.homeScreen + "/3") {
 //                        popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
-                            popUpTo(0)
-                            launchSingleTop = true
-                        }
+                                popUpTo(0)
+                                launchSingleTop = true
+                            }
 //                    navController.popBackStack()
-                    }
-                }, colors = ButtonDefaults.buttonColors(
-                    containerColor = colorResource(R.color.main_color),
-                    contentColor = colorResource(R.color.text_color),
-                )
-            ) {
-                Text(text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add))
-            }
-            if (isEditing) {
-                Button(
-                    onClick = {
-                        hideKeyboard.clearFocus()
-                        companyDataViewModel.updateSelectedCompany(null)
-                        selectedCompany?.let { companyDataViewModel.deleteItemRow(it.companyId) }
-                        navController.navigate(NavigationRoutes.homeScreen + "/3") {
-//                    popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
-                            popUpTo(0)
-                            launchSingleTop = true
                         }
-//                navController.popBackStack()
                     }, colors = ButtonDefaults.buttonColors(
-                        containerColor = colorResource(R.color.delete_button_color),
+                        containerColor = colorResource(R.color.main_color),
                         contentColor = colorResource(R.color.text_color),
                     )
                 ) {
-                    Text(text = stringResource(R.string.delete))
+                    Text(text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add))
+                }
+                if (isEditing) {
+                    Button(
+                        onClick = {
+                            hideKeyboard.clearFocus()
+                            companyDataViewModel.updateSelectedCompany(null)
+                            selectedCompany?.let { companyDataViewModel.deleteItemRow(it.companyId) }
+                            navController.navigate(NavigationRoutes.homeScreen + "/3") {
+//                    popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
+                                popUpTo(0)
+                                launchSingleTop = true
+                            }
+//                navController.popBackStack()
+                        }, colors = ButtonDefaults.buttonColors(
+                            containerColor = colorResource(R.color.delete_button_color),
+                            contentColor = colorResource(R.color.text_color),
+                        )
+                    ) {
+                        Text(text = stringResource(R.string.delete))
+                    }
                 }
             }
         }
     }
-}
 }

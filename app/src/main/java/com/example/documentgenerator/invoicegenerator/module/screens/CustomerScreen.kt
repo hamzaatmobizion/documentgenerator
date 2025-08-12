@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -21,6 +22,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -96,18 +98,24 @@ fun CustomerScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+//                .background(color = colorResource(R.color.main_color))
+//                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
                 .background(color = colorResource(R.color.background_color))
                 .padding(start = 10.dp, end = 10.dp)
+//                .fillMaxSize()
+//                .background(color = colorResource(R.color.background_color))
+//                .padding(start = 10.dp, end = 10.dp)
         ) {
             items(customersList.reversed()) { customers ->
                 Spacer(modifier = Modifier.height(10.dp))
                 CustomersRowDesign(
                     customerName = customers.customerName,
-                    customerAddress = customers.customerName,
+                    customerAddress = customers.customerAddress,
                     customerContactNumber = customers.customerContactNumber,
                     onClick = {
                         parentNavController.navigate(NavigationRoutes.AddCustomerScreen + "/${customers.customerId}")
-                    })
+                    }
+                )
                 Spacer(modifier = Modifier.height(10.dp))
                 /*
 //                Text("Customer ID: ${customers.customerId}")
