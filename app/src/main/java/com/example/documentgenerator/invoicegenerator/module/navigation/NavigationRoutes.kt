@@ -9,4 +9,5 @@ object NavigationRoutes {
     val AddCompanyScreen="add_company_screen"
     val AddCustomerScreen="add_customer_screen"
     val AddProductScreen="add_product_screen"
+    val AddOrderScreen="add_order_screen"
 }

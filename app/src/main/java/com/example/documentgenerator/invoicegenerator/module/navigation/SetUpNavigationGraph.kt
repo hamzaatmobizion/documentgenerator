@@ -23,6 +23,7 @@ import androidx.navigation.navArgument
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCompanyScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCustomerScreen
+import com.example.documentgenerator.invoicegenerator.module.screens.AddOrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddProductScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CompanyScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CustomerScreen
@@ -135,6 +136,9 @@ fun MainScreensNavigation(
                     productId = productId,
                     productDataViewModel = productDataViewModel
                 )
+            }
+            composable(NavigationRoutes.AddOrderScreen){
+                AddOrderScreen()
             }
 
         }

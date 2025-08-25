@@ -110,6 +110,7 @@ fun HomeScreen(
             FloatingActionButton(onClick = {
 
                 when (selectedIndex) {
+                    0-> parentNavHostController.navigate(NavigationRoutes.AddOrderScreen)
                     1 -> parentNavHostController.navigate(NavigationRoutes.AddProductScreen+ "/-1")
                     2 -> parentNavHostController.navigate(NavigationRoutes.AddCustomerScreen + "/-1")
                     3 -> parentNavHostController.navigate(NavigationRoutes.AddCompanyScreen + "/-1")
