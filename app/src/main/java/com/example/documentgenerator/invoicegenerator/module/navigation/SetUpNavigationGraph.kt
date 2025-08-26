@@ -23,6 +23,7 @@ import androidx.navigation.navArgument
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCompanyScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCustomerScreen
+import com.example.documentgenerator.invoicegenerator.module.screens.AddNewOrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddOrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddProductScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CompanyScreen
@@ -33,6 +34,7 @@ import com.example.documentgenerator.invoicegenerator.module.screens.ProductScre
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderDataViewModel
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
 
 
@@ -137,8 +139,14 @@ fun MainScreensNavigation(
                     productDataViewModel = productDataViewModel
                 )
             }
-            composable(NavigationRoutes.AddOrderScreen){
-                AddOrderScreen()
+            composable(NavigationRoutes.AddOrderScreen+ "/{orderId}", arguments = listOf(navArgument("orderId"){
+                type = NavType.IntType
+            })
+            ){backstackEntry->
+                val orderIdArg = backstackEntry.arguments?.getInt("orderId")
+                val orderId = if(orderIdArg == -1) null else orderIdArg
+//                AddOrderScreen()
+                AddNewOrderScreen(navHostController,orderId = orderId)
             }
 
         }
@@ -154,7 +162,8 @@ fun ContentBottomScreens(
     customerDataViewModel: CustomerDataViewModel = viewModel(),
     companyDataViewModel: CompanyDataViewModel = viewModel(),
     productDataViewModel: ProductDataViewModel = viewModel(),
-    orderDataViewModel: OrderDataViewModel = viewModel()
+    orderDataViewModel: OrderDataViewModel = viewModel(),
+    orderItemDataViewModel: OrderItemsDataViewModel= viewModel()
 ) {
     NavHost(navHostController, startDestination = NavigationRoutes.ordersScreen) {
 
@@ -163,14 +172,15 @@ fun ContentBottomScreens(
             0 -> {
                 composable(NavigationRoutes.ordersScreen) {
 
-                    OrderScreen(
-                        navHostController,
-                        modifier,
-                        customerDataViewModel,
-                        companyDataViewModel,
-                        productDataViewModel,
-                        orderDataViewModel
-                    )
+//                    OrderScreen(
+//                        navHostController,
+//                        modifier,
+//                        customerDataViewModel,
+//                        companyDataViewModel,
+//                        productDataViewModel,
+//                        orderDataViewModel
+//                    )
+                    OrderScreen(navHostController, parentNavHostController,modifier, orderItemDataViewModel)
                 }
             }
 
@@ -236,14 +246,15 @@ fun ContentScreens(
             0 -> {
                 composable(NavigationRoutes.ordersScreen) {
 
-                    OrderScreen(
-                        navHostController,
-                        modifier,
-                        customerDataViewModel,
-                        companyDataViewModel,
-                        productDataViewModel,
-                        orderDataViewModel
-                    )
+//                    OrderScreen(
+//                        navHostController,
+//                        modifier,
+//                        customerDataViewModel,
+//                        companyDataViewModel,
+//                        productDataViewModel,
+//                        orderDataViewModel
+//                    )
+//                    OrderScreen()
                 }
             }
 

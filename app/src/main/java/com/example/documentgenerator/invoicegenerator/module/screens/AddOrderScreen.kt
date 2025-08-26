@@ -94,10 +94,10 @@ fun AddOrderScreen() {
             .fillMaxSize()
             .background(color = colorResource(R.color.background_color))
             .padding(top = 20.dp, start = 10.dp, end = 10.dp)){
-            Text("Order key : $orderKey", fontSize = 20.sp, color = colorResource(R.color.text_color), modifier = Modifier
-                .fillMaxWidth()
-                .background(color = colorResource(R.color.main_color))
-                .padding(10.dp))
+//            Text("Order key : $orderKey", fontSize = 20.sp, color = colorResource(R.color.text_color), modifier = Modifier
+//                .fillMaxWidth()
+//                .background(color = colorResource(R.color.main_color))
+//                .padding(10.dp))
             Row (verticalAlignment = Alignment.CenterVertically, modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 10.dp)
@@ -185,6 +185,9 @@ fun AddOrderScreen() {
                             initialQuantity = selectedProduct.quantity,
                             onQuantityChange = { newQty ->
                                 selectedProductItem[index] = selectedProduct.copy(quantity = newQty)
+                            },
+                            onPriceChange = { newPrice ->
+                                selectedProductItem[index] = selectedProduct.copy(price = newPrice)
                             }
                         )
                     }
@@ -273,17 +276,16 @@ fun ItemsHeaderDesign(){
         }
     }
 }
-
-
 @Composable
 fun ItemsRowDesign(
     selectedItemName: String,
     selectedItemPrice: Float,
     initialQuantity: Long,
-    onQuantityChange: (Long) -> Unit
-
+    onQuantityChange: (Long) -> Unit,
+    onPriceChange: (Float) -> Unit // New callback
 ) {
     var quantity by remember { mutableStateOf(initialQuantity.toString()) }
+    var price by remember { mutableStateOf(selectedItemPrice.toString()) } // Track price as text
 
     Box(modifier = Modifier.background(Color.White)) {
         Spacer(
@@ -313,11 +315,26 @@ fun ItemsRowDesign(
                     .background(color = colorResource(R.color.main_color))
             )
 
-            Text(
-                selectedItemPrice.toString(),
-                fontSize = 11.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(0.25f)
+            // Editable price field
+            BasicTextField(
+                value = price,
+                onValueChange = {
+                    // Accept only valid Float input
+                    if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*\$"))) {
+                        price = it
+                        onPriceChange(it.toFloatOrNull() ?: 0f)
+                    }
+                },
+                singleLine = true,
+                textStyle = LocalTextStyle.current.copy(
+                    fontSize = 11.sp,
+                    color = Color.Black,
+                    textAlign = TextAlign.Center
+                ),
+                modifier = Modifier
+                    .weight(0.25f)
+                    .padding(horizontal = 2.dp)
+                    .background(Color.White)
             )
 
             Spacer(
@@ -332,20 +349,15 @@ fun ItemsRowDesign(
                 modifier = Modifier.weight(0.25f),
                 horizontalArrangement = Arrangement.Center
             ) {
-//                IconButton(
-//                    onClick = {
-//                        val current = quantity.toLongOrNull() ?: 0L
-//                        if (current > 0) quantity = (current - 1).toString()
-//                    },
-//                    modifier = Modifier.size(14.dp)
-//                )
-                IconButton(onClick = {
-                    val current = quantity.toLongOrNull() ?: 0L
-                    val newQty = if (current > 0) current - 1 else 0
-                    quantity = newQty.toString()
-                    onQuantityChange(newQty)
-                },modifier = Modifier.size(14.dp))
-                {
+                IconButton(
+                    onClick = {
+                        val current = quantity.toLongOrNull() ?: 0L
+                        val newQty = if (current > 0) current - 1 else 0
+                        quantity = newQty.toString()
+                        onQuantityChange(newQty)
+                    },
+                    modifier = Modifier.size(14.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.Remove,
                         contentDescription = "Decrease",
@@ -356,7 +368,6 @@ fun ItemsRowDesign(
                 BasicTextField(
                     value = quantity,
                     onValueChange = {
-                        // Accept only digits
                         if (it.all { char -> char.isDigit() }) {
                             quantity = it
                             onQuantityChange(it.toLongOrNull() ?: 0L)
@@ -374,20 +385,15 @@ fun ItemsRowDesign(
                         .background(Color.White)
                 )
 
-//                IconButton(
-//                    onClick = {
-//                        val current = quantity.toLongOrNull() ?: 0L
-//                        quantity = (current + 1).toString()
-//                    },
-//                    modifier = Modifier.size(14.dp)
-//                )
-                IconButton(onClick = {
-                    val current = quantity.toLongOrNull() ?: 0L
-                    val newQty = current + 1
-                    quantity = newQty.toString()
-                    onQuantityChange(newQty)
-                }, modifier = Modifier.size(14.dp))
-                {
+                IconButton(
+                    onClick = {
+                        val current = quantity.toLongOrNull() ?: 0L
+                        val newQty = current + 1
+                        quantity = newQty.toString()
+                        onQuantityChange(newQty)
+                    },
+                    modifier = Modifier.size(14.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = "Increase",
@@ -398,6 +404,132 @@ fun ItemsRowDesign(
         }
     }
 }
+
+
+//
+//@Composable
+//fun ItemsRowDesign(
+//    selectedItemName: String,
+//    selectedItemPrice: Float,
+//    initialQuantity: Long,
+//    onQuantityChange: (Long) -> Unit
+//
+//) {
+//    var quantity by remember { mutableStateOf(initialQuantity.toString()) }
+//
+//    Box(modifier = Modifier.background(Color.White)) {
+//        Spacer(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .height(1.dp)
+//                .background(color = colorResource(R.color.main_color))
+//        )
+//
+//        Row(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .height(36.dp)
+//                .padding(horizontal = 4.dp),
+//            verticalAlignment = Alignment.CenterVertically
+//        ) {
+//            Text(
+//                selectedItemName,
+//                fontSize = 11.sp,
+//                modifier = Modifier.weight(0.5f)
+//            )
+//
+//            Spacer(
+//                modifier = Modifier
+//                    .width(1.dp)
+//                    .fillMaxHeight()
+//                    .background(color = colorResource(R.color.main_color))
+//            )
+//
+//            Text(
+//                selectedItemPrice.toString(),
+//                fontSize = 11.sp,
+//                textAlign = TextAlign.Center,
+//                modifier = Modifier.weight(0.25f)
+//            )
+//
+//            Spacer(
+//                modifier = Modifier
+//                    .width(1.dp)
+//                    .fillMaxHeight()
+//                    .background(color = colorResource(R.color.main_color))
+//            )
+//
+//            Row(
+//                verticalAlignment = Alignment.CenterVertically,
+//                modifier = Modifier.weight(0.25f),
+//                horizontalArrangement = Arrangement.Center
+//            ) {
+////                IconButton(
+////                    onClick = {
+////                        val current = quantity.toLongOrNull() ?: 0L
+////                        if (current > 0) quantity = (current - 1).toString()
+////                    },
+////                    modifier = Modifier.size(14.dp)
+////                )
+//                IconButton(onClick = {
+//                    val current = quantity.toLongOrNull() ?: 0L
+//                    val newQty = if (current > 0) current - 1 else 0
+//                    quantity = newQty.toString()
+//                    onQuantityChange(newQty)
+//                },modifier = Modifier.size(14.dp))
+//                {
+//                    Icon(
+//                        imageVector = Icons.Default.Remove,
+//                        contentDescription = "Decrease",
+//                        tint = Color.Black
+//                    )
+//                }
+//
+//                BasicTextField(
+//                    value = quantity,
+//                    onValueChange = {
+//                        // Accept only digits
+//                        if (it.all { char -> char.isDigit() }) {
+//                            quantity = it
+//                            onQuantityChange(it.toLongOrNull() ?: 0L)
+//                        }
+//                    },
+//                    singleLine = true,
+//                    textStyle = LocalTextStyle.current.copy(
+//                        fontSize = 11.sp,
+//                        color = Color.Black,
+//                        textAlign = TextAlign.Center
+//                    ),
+//                    modifier = Modifier
+//                        .width(40.dp)
+//                        .padding(2.dp)
+//                        .background(Color.White)
+//                )
+//
+////                IconButton(
+////                    onClick = {
+////                        val current = quantity.toLongOrNull() ?: 0L
+////                        quantity = (current + 1).toString()
+////                    },
+////                    modifier = Modifier.size(14.dp)
+////                )
+//                IconButton(onClick = {
+//                    val current = quantity.toLongOrNull() ?: 0L
+//                    val newQty = current + 1
+//                    quantity = newQty.toString()
+//                    onQuantityChange(newQty)
+//                }, modifier = Modifier.size(14.dp))
+//                {
+//                    Icon(
+//                        imageVector = Icons.Default.Add,
+//                        contentDescription = "Increase",
+//                        tint = Color.Black
+//                    )
+//                }
+//            }
+//        }
+//    }
+//}
 
 @Composable
 fun SaveItemsButton(onClick:()->Unit){

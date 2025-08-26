@@ -16,4 +16,13 @@ data class Order(
     @ColumnInfo(name = "quantity") val quantity: Long
 )
 
+@Entity(tableName = "orders")
+data class Orders(
+   @PrimaryKey(autoGenerate = true)
+   val orderId: Int = 0,
+   val customerName: String,
+   val note: String
+)
+
+
 
