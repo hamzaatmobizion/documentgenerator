@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -167,7 +168,7 @@ fun AddCompanyScreen(
             value = companyDataViewModel.getCompanyById(companyId).firstOrNull()
         }
     }
-    SetStatusBarColor(color = colorResource(R.color.white), darkIcons = true)
+//    SetStatusBarColor(color = colorResource(R.color.white), darkIcons = true)
 //    StatusBarTransparent()
 
     // for update entry auto fill
@@ -187,13 +188,13 @@ fun AddCompanyScreen(
         }
     }
 
-    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
+    SetStatusBarColor(color = Color.White, darkIcons = true)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
         modifier = Modifier
             .fillMaxSize()
-            .background(color = colorResource(R.color.main_color))
+//            .background(color = colorResource(R.color.main_color))
 //            .padding(top = 50.dp, bottom = 30.dp)
             .pointerInput(Unit) {
                 detectTapGestures(onTap = {
@@ -204,14 +205,15 @@ fun AddCompanyScreen(
         Text(
             text = if (isEditing) stringResource(R.string.edit_company_data) else stringResource(R.string.add_company_data),
             fontSize = 20.sp,
-            color = colorResource(R.color.text_color),
+            fontWeight = FontWeight.Bold,
+//            color = colorResource(R.color.text_color),
             modifier = Modifier.padding(top = 50.dp, bottom = 20.dp),
             textAlign = TextAlign.Center
         )
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = colorResource(R.color.background_color))
+//                .background(color = colorResource(R.color.background_color))
         ) {
 
             OutlinedTextField(
@@ -221,18 +223,18 @@ fun AddCompanyScreen(
                 label = {
                     Text(
                         stringResource(R.string.company_name),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 },
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -245,18 +247,18 @@ fun AddCompanyScreen(
                 label = {
                     Text(
                         stringResource(R.string.company_address),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 },
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -304,10 +306,11 @@ fun AddCompanyScreen(
                             }
 //                    navController.popBackStack()
                         }
-                    }, colors = ButtonDefaults.buttonColors(
-                        containerColor = colorResource(R.color.main_color),
-                        contentColor = colorResource(R.color.text_color),
-                    )
+                    },
+//                    colors = ButtonDefaults.buttonColors(
+//                        containerColor = colorResource(R.color.main_color),
+//                        contentColor = colorResource(R.color.text_color),
+//                    )
                 ) {
                     Text(text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add))
                 }
@@ -323,10 +326,11 @@ fun AddCompanyScreen(
                                 launchSingleTop = true
                             }
 //                navController.popBackStack()
-                        }, colors = ButtonDefaults.buttonColors(
-                            containerColor = colorResource(R.color.delete_button_color),
-                            contentColor = colorResource(R.color.text_color),
-                        )
+                        },
+//                        colors = ButtonDefaults.buttonColors(
+//                            containerColor = colorResource(R.color.delete_button_color),
+//                            contentColor = colorResource(R.color.text_color),
+//                        )
                     ) {
                         Text(text = stringResource(R.string.delete))
                     }

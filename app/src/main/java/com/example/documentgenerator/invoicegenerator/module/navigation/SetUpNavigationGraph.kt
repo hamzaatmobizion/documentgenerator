@@ -50,7 +50,7 @@ fun MainScreensNavigation(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(colorResource(R.color.background_color))
+//            .background(colorResource(R.color.background_color))
     ) {
         NavHost(navHostController, startDestination = NavigationRoutes.homeScreen) {
             composable(NavigationRoutes.homeScreen) {
@@ -139,7 +139,14 @@ fun MainScreensNavigation(
                     productDataViewModel = productDataViewModel
                 )
             }
-            composable(NavigationRoutes.AddOrderScreen+ "/{orderId}", arguments = listOf(navArgument("orderId"){
+            composable(NavigationRoutes.AddOrderScreen+ "/{orderId}",
+                enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { fullWidth -> fullWidth },
+                    animationSpec = tween(450, )
+
+                )
+            }, arguments = listOf(navArgument("orderId"){
                 type = NavType.IntType
             })
             ){backstackEntry->

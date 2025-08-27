@@ -82,7 +82,7 @@ fun AddOrderScreen() {
     }
     Column (horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Top,modifier = Modifier
         .fillMaxSize()
-        .background(color = colorResource(R.color.main_color))
+//        .background(color = colorResource(R.color.main_color))
         .pointerInput(Unit) {
             detectTapGestures(onTap = {
                 hideKeyboard.clearFocus()
@@ -92,7 +92,7 @@ fun AddOrderScreen() {
 
         Column (modifier = Modifier
             .fillMaxSize()
-            .background(color = colorResource(R.color.background_color))
+//            .background(color = colorResource(R.color.background_color))
             .padding(top = 20.dp, start = 10.dp, end = 10.dp)){
 //            Text("Order key : $orderKey", fontSize = 20.sp, color = colorResource(R.color.text_color), modifier = Modifier
 //                .fillMaxWidth()
@@ -103,14 +103,18 @@ fun AddOrderScreen() {
                 .padding(top = 10.dp)
                 .background(color = colorResource(R.color.main_color))){
 
-            Text(selectedCustomerName, fontSize = 20.sp,textAlign = TextAlign.Start, color = colorResource(R.color.text_color), modifier = Modifier
+            Text(selectedCustomerName, fontSize = 20.sp,textAlign = TextAlign.Start,
+//                color = colorResource(R.color.text_color),
+                modifier = Modifier
                 .weight(.8f)
-                .background(color = colorResource(R.color.main_color))
+//                .background(color = colorResource(R.color.main_color))
                 .padding(10.dp))
                 IconButton(onClick = {
                     showCustomersDropDown =!showCustomersDropDown
                 }) {
-                    Icon(imageVector = if (showCustomersDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription = "CustomerArrowDropDown", tint = colorResource(R.color.text_color) )
+                    Icon(imageVector = if (showCustomersDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription = "CustomerArrowDropDown",
+//                        tint = colorResource(R.color.text_color)
+                    )
 
                 }
             }
@@ -131,17 +135,17 @@ fun AddOrderScreen() {
                 placeholder = {
                     Text("note optional...", color = Color.LightGray)
                 },
-                colors = TextFieldDefaults.colors(
-                    focusedLabelColor = colorResource(R.color.text_color),
-                    unfocusedLabelColor = colorResource(R.color.text_color),
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    focusedIndicatorColor = colorResource(R.color.text_color),
-                    unfocusedIndicatorColor = colorResource(R.color.background_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedLabelColor = colorResource(R.color.text_color),
+//                    unfocusedLabelColor = colorResource(R.color.text_color),
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.text_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.background_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding()
@@ -150,13 +154,18 @@ fun AddOrderScreen() {
             Row (verticalAlignment = Alignment.CenterVertically, modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 10.dp)
-                .background(color = colorResource(R.color.main_color))){
-                Text("Add items", textAlign = TextAlign.Start, fontSize = 20.sp, color = colorResource(R.color.text_color), modifier = Modifier
+//                .background(color = colorResource(R.color.main_color))
+            ){
+                Text("Add items", textAlign = TextAlign.Start, fontSize = 20.sp,
+//                    color = colorResource(R.color.text_color),
+                    modifier = Modifier
                     .weight(.8f)
                     .padding(10.dp))
                 IconButton(onClick = {
                     addItemsDropDown = !addItemsDropDown }) {
-                    Icon(imageVector = if(addItemsDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription =  "add_items_drop_down", tint = colorResource(R.color.text_color))
+                    Icon(imageVector = if(addItemsDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, contentDescription =  "add_items_drop_down",
+//                        tint = colorResource(R.color.text_color)
+                    )
                 }
             }
             if (addItemsDropDown){
@@ -211,13 +220,13 @@ fun CustomersDropDown(customerDataViewModel: CustomerDataViewModel = viewModel()
     Box(modifier = Modifier
         .fillMaxWidth()
         .height(300.dp)
-        .background(color = colorResource(R.color.background_color))
+//        .background(color = colorResource(R.color.background_color))
         .padding(10.dp)) {
         LazyColumn {
             items(customersList) { customers ->
                 Spacer(modifier = Modifier
                     .fillMaxWidth()
-                    .height(5.dp))
+                    .height(10.dp))
                 CustomersRowDesign(
                     customerName = customers.customerName,
                     customerAddress = customers.customerAddress,
@@ -231,18 +240,18 @@ fun CustomersDropDown(customerDataViewModel: CustomerDataViewModel = viewModel()
 }
 
 @Composable
-fun AddItemsDropDown(productDataViewModel: ProductDataViewModel= viewModel(), showSelectedItem:(String, Float, Long)->Unit){
+fun AddItemsDropDown(productDataViewModel: ProductDataViewModel= viewModel(), showSelectedItem:(String, Double, Long)->Unit){
     val productList by productDataViewModel.getAllProducts().collectAsStateWithLifecycle(emptyList())
     Box(modifier = Modifier
         .fillMaxWidth()
         .height(300.dp)
-        .background(color = colorResource(R.color.background_color))
+//        .background(color = colorResource(R.color.background_color))
         .padding(10.dp)){
         LazyColumn {
             items(productList){products->
                 Spacer(modifier = Modifier
                     .fillMaxWidth()
-                    .height(5.dp))
+                    .height(10.dp))
                 ProductsRowDesign(
                     productName = products.productName,
                     productDescription = products.productDescription,
@@ -259,19 +268,23 @@ fun AddItemsDropDown(productDataViewModel: ProductDataViewModel= viewModel(), sh
 @Preview
 @Composable
 fun ItemsHeaderDesign(){
-    Box (modifier = Modifier.padding(top = 10.dp).background(color = Color.White)){
+    Box (modifier = Modifier.padding(top = 10.dp)
+//        .background(color = Color.White)
+    ){
 
         Row (modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)){
             Text("Product Name", fontSize = 11.sp, modifier = Modifier.weight(.5f))
             Spacer(modifier = Modifier
                 .width(1.dp)
                 .height(13.dp)
-                .background(color = colorResource(R.color.main_color)))
+//                .background(color = colorResource(R.color.main_color))
+            )
             Text("Product Price", fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
             Spacer(modifier = Modifier
                 .width(1.dp)
                 .height(13.dp)
-                .background(color = colorResource(R.color.main_color)))
+//                .background(color = colorResource(R.color.main_color))
+            )
             Text("Quantity", fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
         }
     }
@@ -279,20 +292,22 @@ fun ItemsHeaderDesign(){
 @Composable
 fun ItemsRowDesign(
     selectedItemName: String,
-    selectedItemPrice: Float,
+    selectedItemPrice: Double,
     initialQuantity: Long,
     onQuantityChange: (Long) -> Unit,
-    onPriceChange: (Float) -> Unit // New callback
+    onPriceChange: (Double) -> Unit // New callback
 ) {
     var quantity by remember { mutableStateOf(initialQuantity.toString()) }
     var price by remember { mutableStateOf(selectedItemPrice.toString()) } // Track price as text
 
-    Box(modifier = Modifier.background(Color.White)) {
+    Box(
+//        modifier = Modifier.background(Color.White)
+    ) {
         Spacer(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(color = colorResource(R.color.main_color))
+//                .background(color = colorResource(R.color.main_color))
         )
 
         Row(
@@ -312,7 +327,7 @@ fun ItemsRowDesign(
                 modifier = Modifier
                     .width(1.dp)
                     .fillMaxHeight()
-                    .background(color = colorResource(R.color.main_color))
+//                    .background(color = colorResource(R.color.main_color))
             )
 
             // Editable price field
@@ -322,26 +337,26 @@ fun ItemsRowDesign(
                     // Accept only valid Float input
                     if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*\$"))) {
                         price = it
-                        onPriceChange(it.toFloatOrNull() ?: 0f)
+                        onPriceChange((it.toFloatOrNull() ?: 0f).toDouble())
                     }
                 },
                 singleLine = true,
                 textStyle = LocalTextStyle.current.copy(
                     fontSize = 11.sp,
-                    color = Color.Black,
+//                    color = Color.Black,
                     textAlign = TextAlign.Center
                 ),
                 modifier = Modifier
                     .weight(0.25f)
                     .padding(horizontal = 2.dp)
-                    .background(Color.White)
+//                    .background(Color.White)
             )
 
             Spacer(
                 modifier = Modifier
                     .width(1.dp)
                     .fillMaxHeight()
-                    .background(color = colorResource(R.color.main_color))
+//                    .background(color = colorResource(R.color.main_color))
             )
 
             Row(
@@ -361,7 +376,7 @@ fun ItemsRowDesign(
                     Icon(
                         imageVector = Icons.Default.Remove,
                         contentDescription = "Decrease",
-                        tint = Color.Black
+//                        tint = Color.Black
                     )
                 }
 
@@ -376,13 +391,13 @@ fun ItemsRowDesign(
                     singleLine = true,
                     textStyle = LocalTextStyle.current.copy(
                         fontSize = 11.sp,
-                        color = Color.Black,
+//                        color = Color.Black,
                         textAlign = TextAlign.Center
                     ),
                     modifier = Modifier
                         .width(40.dp)
                         .padding(2.dp)
-                        .background(Color.White)
+//                        .background(Color.White)
                 )
 
                 IconButton(
@@ -397,7 +412,7 @@ fun ItemsRowDesign(
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = "Increase",
-                        tint = Color.Black
+//                        tint = Color.Black
                     )
                 }
             }
@@ -535,9 +550,11 @@ fun ItemsRowDesign(
 fun SaveItemsButton(onClick:()->Unit){
     Column (horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth()){
 
-    Button(onClick = { onClick()}, colors = ButtonDefaults.buttonColors(
-        containerColor = colorResource(R.color.main_color)
-    )) {
+    Button(onClick = { onClick()},
+//        colors = ButtonDefaults.buttonColors(
+//        containerColor = colorResource(R.color.main_color)
+//    )
+    ) {
         Text("Save")
     }
     }

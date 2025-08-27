@@ -47,11 +47,11 @@ fun ProductScreen(
     modifier: Modifier,
     productDataViewModel: ProductDataViewModel
 ) {
-    val product = Product(24, "Bike", "70cc bike", 165000f, 33)
+    val product = Product(24, "Bike", "70cc bike", 165000.0, 33)
     val updatedProduct = Product(
         productName = "updated_Bike",
         productDescription = "70cc bike_Updated",
-        price = 84732f,
+        price = 84732.0,
         productQuantity = 10
     )
     val productsList by productDataViewModel.getAllProducts()
@@ -67,13 +67,13 @@ fun ProductScreen(
 //    ) // working correct
 
 //    }
-    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
+    SetStatusBarColor(color = Color.White, darkIcons = true)
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .background(color = colorResource(R.color.main_color))
+//            .background(color = colorResource(R.color.main_color))
     ) {
 
 //        Text(text = "Product Screen", fontSize = 20.sp)
@@ -87,7 +87,7 @@ fun ProductScreen(
             stringResource(R.string.products_list),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            color = colorResource(R.color.text_color),
+//            color = colorResource(R.color.text_color),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 20.dp, bottom = 20.dp),
@@ -99,8 +99,8 @@ fun ProductScreen(
                 .fillMaxSize()
 //                .background(color = colorResource(R.color.main_color))
 //                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
-                .background(color = colorResource(R.color.background_color))
-                .padding(start = 10.dp, end = 10.dp)
+//                .background(color = colorResource(R.color.background_color))
+                .padding(start = 14.dp, end = 14.dp)
 //                .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
 //                .padding(start = 10.dp, end = 10.dp)

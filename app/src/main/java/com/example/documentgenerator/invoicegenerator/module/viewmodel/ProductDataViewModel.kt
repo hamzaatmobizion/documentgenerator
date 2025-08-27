@@ -27,7 +27,7 @@ class ProductDataViewModel : ViewModel() {
     fun insertProductData(
         productName: String,
         productDescription: String,
-        productPrice: Float,
+        productPrice: Double,
         productQuantity: Long
     ) {
         viewModelScope.launch(Dispatchers.IO) {

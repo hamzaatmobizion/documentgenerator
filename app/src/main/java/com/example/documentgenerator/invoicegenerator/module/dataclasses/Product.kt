@@ -12,7 +12,7 @@ data class Product(
   @PrimaryKey(autoGenerate = true) val productId: Int=0,
     @ColumnInfo(name = "product_name") val productName: String,
    @ColumnInfo(name = "description") val productDescription: String,
-   @ColumnInfo(name = "price") val price: Float,
+   @ColumnInfo(name = "price") val price: Double,
    @ColumnInfo(name = "product_quantity") val productQuantity: Long
 )
 //class ProductDataViewModel : ViewModel() {

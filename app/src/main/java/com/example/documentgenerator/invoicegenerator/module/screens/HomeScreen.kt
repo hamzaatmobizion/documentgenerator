@@ -75,7 +75,9 @@ fun HomeScreen(
     Scaffold(
 
         bottomBar = {
-            NavigationBar (containerColor = colorResource(R.color.main_color)){
+            NavigationBar (
+//                containerColor = colorResource(R.color.main_color)
+            ){
                 navigationList.forEachIndexed { index, navItems ->
                     NavigationBarItem(
                         selected = selectedIndex == index,
@@ -94,13 +96,13 @@ fun HomeScreen(
                         },
 
                         label = { Text(navItems.label) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = colorResource(R.color.text_color),
-                            unselectedIconColor = colorResource(R.color.background_color),
-                            selectedTextColor = colorResource(R.color.text_color),
-                            unselectedTextColor = colorResource(R.color.background_color),
-                            indicatorColor = colorResource(R.color.background_color)
-                        )
+//                        colors = NavigationBarItemDefaults.colors(
+//                            selectedIconColor = colorResource(R.color.text_color),
+//                            unselectedIconColor = colorResource(R.color.background_color),
+//                            selectedTextColor = colorResource(R.color.text_color),
+//                            unselectedTextColor = colorResource(R.color.background_color),
+//                            indicatorColor = colorResource(R.color.background_color)
+//                        )
                     )
                 }
 
@@ -118,8 +120,8 @@ fun HomeScreen(
                 }
 
             },
-                containerColor = colorResource(R.color.background_color),
-                contentColor = colorResource(R.color.main_color),
+//                containerColor = colorResource(R.color.background_color),
+//                contentColor = colorResource(R.color.main_color),
                 elevation = FloatingActionButtonDefaults.elevation(10.dp)
             ) {
 

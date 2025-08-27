@@ -124,63 +124,63 @@ fun CompaniesRowDesign(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(color = colorResource(R.color.main_color))
-                .padding(start = 10.dp, end = 10.dp)
+//                .background(color = colorResource(R.color.main_color))
+                .padding(10.dp)
         ) {
-            Spacer(
-                modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp)
-            )
+//            Spacer(
+//                modifier = Modifier
+//                .fillMaxWidth()
+//                .height(4.dp)
+//            )
             Row {
                 Text(
-                    stringResource(R.string.company_name_),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colorResource(R.color.text_color)
+                    stringResource(R.string.company_name_) + companyName, maxLines = 1
+//                    fontSize = 12.sp,
+//                    fontWeight = FontWeight.SemiBold,
+//                    color = colorResource(R.color.text_color)
                 )
-                Text(
-                    companyName,
-                    fontSize = 12.sp,
-                    color = colorResource(R.color.text_color),
-                    maxLines = 1
-                )
+//                Text(
+//                    companyName,
+////                    fontSize = 12.sp,
+////                    color = colorResource(R.color.text_color),
+//                    maxLines = 1
+//                )
             }
-            Spacer(
-                modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp)
-            )
-            Spacer(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)
-                    .background(color = colorResource(R.color.background_color))
-            )
-            Spacer(
-                modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp)
-            )
+//            Spacer(
+//                modifier = Modifier
+//                .fillMaxWidth()
+//                .height(4.dp)
+//            )
+//            Spacer(
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .height(1.dp)
+////                    .background(color = colorResource(R.color.background_color))
+//            )
+//            Spacer(
+//                modifier = Modifier
+//                .fillMaxWidth()
+//                .height(4.dp)
+//            )
             Row {
                 Text(
-                    stringResource(R.string.company_address_),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colorResource(R.color.text_color)
+                    stringResource(R.string.company_address_) + companyAddress, maxLines = 1
+//                    fontSize = 12.sp,
+//                    fontWeight = FontWeight.SemiBold,
+//                    color = colorResource(R.color.text_color)
                 )
-                Text(
-                    companyAddress,
-                    fontSize = 12.sp,
-                    color = colorResource(R.color.text_color),
-                    maxLines = 1
-                )
+//                Text(
+//                    companyAddress,
+////                    fontSize = 12.sp,
+////                    color = colorResource(R.color.text_color),
+//                    maxLines = 1
+//                )
             }
-            Spacer(
-                modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp)
-            )
+//            Spacer(
+//                modifier = Modifier
+//                .fillMaxWidth()
+//                .height(4.dp)
+//            )
         }
     }
 }

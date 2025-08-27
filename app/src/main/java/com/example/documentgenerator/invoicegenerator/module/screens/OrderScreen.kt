@@ -35,6 +35,7 @@ import androidx.navigation.NavController
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Order
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
+import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.OrderRowDesign
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.OrdersRowDesign
 import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
@@ -179,18 +180,18 @@ fun OrderScreen(
 ) {
     val ordersList by orderItemsViewModel.getAllOrders().collectAsStateWithLifecycle(emptyList())
 
-    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
+    SetStatusBarColor(color = Color.White, darkIcons = true)
 
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .background(color = colorResource(R.color.main_color))
+//            .background(color = colorResource(R.color.main_color))
     ) {
         Text(
             stringResource(R.string.orders_list),
-            color = colorResource(R.color.text_color),
+//            color = colorResource(R.color.text_color),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -202,33 +203,66 @@ fun OrderScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = colorResource(R.color.background_color))
+//                .background(color = colorResource(R.color.background_color))
                 .padding(start = 10.dp, end = 10.dp)
         ) {
             items(ordersList) { order ->
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(5.dp))
 
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(4.dp)
-                        .clickable {
-                            parentNavController.navigate(NavigationRoutes.AddOrderScreen+"/${order.orderId}")
-                        },
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(4.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text("Order ID: ${order.orderId}", fontWeight = FontWeight.Bold)
-                        Text("Customer: ${order.customerName}")
-                        if (order.note.isNotEmpty()) {
-                            Text("Note: ${order.note}")
-                        }
+                OrderRowDesign(
+                    orderId = order.orderId,
+                    customerName = order.customerName,
+                    note = order.note,
+                    onClick = {
+                        parentNavController.navigate(NavigationRoutes.AddOrderScreen+"/${order.orderId}")
                     }
-                }
+                )
+//                Card(
+//                    modifier = Modifier
+//                        .fillMaxWidth()
+//                        .padding(4.dp)
+//                        .clickable {
+//                            parentNavController.navigate(NavigationRoutes.AddOrderScreen+"/${order.orderId}")
+//                        },
+////                    colors = CardDefaults.cardColors(containerColor = Color.White),
+//                    elevation = CardDefaults.cardElevation(4.dp)
+//                ) {
+//                    Column(modifier = Modifier.padding(12.dp)) {
+//                        Text("Order ID: ${order.orderId}", fontWeight = FontWeight.Bold)
+//                        Text("Customer: ${order.customerName}")
+//                        if (order.note.isNotEmpty()) {
+//                            Text("Note: ${order.note}")
+//                        }
+//                    }
+//                }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(5.dp))
             }
         }
     }
 }
+
+
+//@Composable
+//fun OrderRowDesign(orderId:Int, customerName:String,note:String, onClick: () -> Unit){
+//    Card(
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .padding(4.dp)
+//            .clickable {
+//                onClick()
+//            },
+////                    colors = CardDefaults.cardColors(containerColor = Color.White),
+//        elevation = CardDefaults.cardElevation(4.dp)
+//    ) {
+//        Column(modifier = Modifier.padding(
+//            10.dp
+//        )) {
+//            Text("Order ID: $orderId", fontWeight = FontWeight.Bold)
+//            Text("Customer: $customerName")
+//            if (note.isNotEmpty()) {
+//                Text("Note: ${note}")
+//            }
+//        }
+//    }
+//}

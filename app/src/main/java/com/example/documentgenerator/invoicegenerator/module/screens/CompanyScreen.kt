@@ -79,13 +79,13 @@ fun CompanyScreen(
 
 
 //    }
-    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
+    SetStatusBarColor(color = Color.White, darkIcons = true)
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .background(color = colorResource(R.color.main_color))
+//            .background(color = colorResource(R.color.main_color))
     ) {
 //        Text("Company Screen", fontSize = 20.sp)
 //    Text("Company Name: ${company.companyName}")
@@ -97,7 +97,7 @@ fun CompanyScreen(
             stringResource(R.string.companies_list),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            color = colorResource(R.color.text_color),
+//            color = colorResource(R.color.text_color),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 20.dp, bottom = 20.dp),
@@ -108,8 +108,8 @@ fun CompanyScreen(
                 .fillMaxSize()
 //                .background(color = colorResource(R.color.main_color))
 //                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
-                .background(color = colorResource(R.color.background_color))
-                .padding(start = 10.dp, end = 10.dp)
+//                .background(color = colorResource(R.color.background_color))
+                .padding(start = 14.dp, end = 14.dp)
 //                .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
 //                .padding(start = 10.dp, end = 10.dp)

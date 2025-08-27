@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -66,7 +67,7 @@ fun AddProductScreen(
     var context = LocalContext.current
     val hideKeyboard = LocalFocusManager.current
 
-    SetStatusBarColor(color = colorResource(R.color.main_color), darkIcons = false)
+    SetStatusBarColor(color = Color.White, darkIcons = true)
     BackHandler {
         productDataViewModel.updateSelectedProduct(null)
         navController.navigate(NavigationRoutes.homeScreen + "/1") {
@@ -98,7 +99,7 @@ fun AddProductScreen(
         modifier = Modifier
             .fillMaxSize()
 //            .padding(top = 50.dp)
-            .background(color = colorResource(R.color.main_color))
+//            .background(color = colorResource(R.color.main_color))
             .pointerInput(Unit) {
                 detectTapGestures(onTap = {
                     hideKeyboard.clearFocus()
@@ -107,18 +108,19 @@ fun AddProductScreen(
     ) {
         Text(
             if (isEditing) stringResource(R.string.edit_product_data) else stringResource(R.string.add_product_data),
-            color = colorResource(R.color.text_color),
+//            color = colorResource(R.color.text_color),
             fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 50.dp, bottom = 20.dp)
-                .background(color = colorResource(R.color.main_color)),
+                .padding(top = 50.dp, bottom = 20.dp),
+//                .background(color = colorResource(R.color.main_color)),
             textAlign = TextAlign.Center
         )
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = colorResource(R.color.background_color))
+//                .background(color = colorResource(R.color.background_color))
         ) {
 
             OutlinedTextField(
@@ -130,18 +132,18 @@ fun AddProductScreen(
                 label = {
                     Text(
                         stringResource(R.string.product_name),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -156,17 +158,17 @@ fun AddProductScreen(
                 label = {
                     Text(
                         stringResource(R.string.product_description),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -180,19 +182,19 @@ fun AddProductScreen(
                 label = {
                     Text(
                         stringResource(R.string.product_price),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp), placeholder = {
@@ -207,18 +209,18 @@ fun AddProductScreen(
                 label = {
                     Text(
                         stringResource(R.string.product_quantity),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colorResource(R.color.background_color),
-                    unfocusedContainerColor = colorResource(R.color.main_color),
-                    focusedTextColor = colorResource(R.color.text_color),
-                    unfocusedTextColor = colorResource(R.color.text_color),
-                    focusedIndicatorColor = colorResource(R.color.main_color),
-                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-                    cursorColor = colorResource(R.color.text_color)
-                ),
+//                colors = TextFieldDefaults.colors(
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.main_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp),
@@ -256,7 +258,7 @@ fun AddProductScreen(
                                 productDataViewModel.insertProductData(
                                     productName = productName,
                                     productDescription = productDescription,
-                                    productPrice = productPrice.toFloat(),
+                                    productPrice = productPrice.toDouble(),
                                     productQuantity = productQuantity.toLong()
                                 )
                             }
@@ -270,11 +272,11 @@ fun AddProductScreen(
 //                    navController.popBackStack()
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = colorResource(R.color.main_color))
+//                    colors = ButtonDefaults.buttonColors(containerColor = colorResource(R.color.main_color))
                 ) {
                     Text(
                         text = if (isEditing) stringResource(R.string.update) else stringResource(R.string.add),
-                        color = colorResource(R.color.text_color)
+//                        color = colorResource(R.color.text_color)
                     )
                 }
 //            Spacer(modifier = Modifier.width(20.dp))
@@ -290,10 +292,10 @@ fun AddProductScreen(
                             }
 //                navController.popBackStack()
                         },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colorResource(R.color.delete_button_color),
-                            contentColor = colorResource(R.color.text_color)
-                        )
+//                        colors = ButtonDefaults.buttonColors(
+//                            containerColor = colorResource(R.color.delete_button_color),
+//                            contentColor = colorResource(R.color.text_color)
+//                        )
                     ) {
                         Text(text = stringResource(R.string.delete))
                     }

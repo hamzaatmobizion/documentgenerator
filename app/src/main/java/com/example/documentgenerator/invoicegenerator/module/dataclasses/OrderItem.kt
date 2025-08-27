@@ -45,7 +45,7 @@ data class OrderItem(
     @ColumnInfo(name = "order_id") val orderId: Int,       // Foreign key to Order
     @ColumnInfo(name = "product_Id") val productId: Int,     // Product ID
     val description: String? = null,
-    val price: Float? = null,
+    val price: Double? = null,
     val quantity: Long? = null
 )
 
@@ -54,6 +54,6 @@ data class OrderItem(
 data class SelectedProduct(
 //    @PrimaryKey(autoGenerate = true) val orderKey: Int = 0,
     @ColumnInfo(name= "name") val name: String,
-    @ColumnInfo(name = "price")val price: Float,
+    @ColumnInfo(name = "price")val price: Double,
     @ColumnInfo(name = "quantity")val quantity: Long
 )
