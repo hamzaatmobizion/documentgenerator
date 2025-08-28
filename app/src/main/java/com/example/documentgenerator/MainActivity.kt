@@ -27,7 +27,6 @@ class MainActivity : ComponentActivity() {
         val companyDataViewModel = ViewModelProvider(this)[CompanyDataViewModel::class.java]
         val productDataViewModel = ViewModelProvider(this)[ProductDataViewModel::class.java]
         val customerDataViewModel = ViewModelProvider(this)[CustomerDataViewModel::class.java]
-        val orderDataViewModel = ViewModelProvider(this)[OrderDataViewModel::class.java]
         setContent {
 //            BottomBarScreen(
 //                companyDataViewModel = companyDataViewModel,

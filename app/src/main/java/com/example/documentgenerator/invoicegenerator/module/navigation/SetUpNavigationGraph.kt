@@ -23,7 +23,6 @@ import androidx.navigation.navArgument
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCompanyScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddCustomerScreen
-import com.example.documentgenerator.invoicegenerator.module.screens.AddNewOrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddOrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.AddProductScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.CompanyScreen
@@ -33,7 +32,6 @@ import com.example.documentgenerator.invoicegenerator.module.screens.OrderScreen
 import com.example.documentgenerator.invoicegenerator.module.screens.ProductScreen
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
-import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
 
@@ -45,7 +43,6 @@ fun MainScreensNavigation(
     customerDataViewModel: CustomerDataViewModel = viewModel(),
     companyDataViewModel: CompanyDataViewModel = viewModel(),
     productDataViewModel: ProductDataViewModel = viewModel(),
-    orderDataViewModel: OrderDataViewModel = viewModel()
 ) {
     Box(
         modifier = Modifier
@@ -153,7 +150,7 @@ fun MainScreensNavigation(
                 val orderIdArg = backstackEntry.arguments?.getInt("orderId")
                 val orderId = if(orderIdArg == -1) null else orderIdArg
 //                AddOrderScreen()
-                AddNewOrderScreen(navHostController,orderId = orderId)
+                AddOrderScreen(navHostController,orderId = orderId)
             }
 
         }
@@ -169,7 +166,6 @@ fun ContentBottomScreens(
     customerDataViewModel: CustomerDataViewModel = viewModel(),
     companyDataViewModel: CompanyDataViewModel = viewModel(),
     productDataViewModel: ProductDataViewModel = viewModel(),
-    orderDataViewModel: OrderDataViewModel = viewModel(),
     orderItemDataViewModel: OrderItemsDataViewModel= viewModel()
 ) {
     NavHost(navHostController, startDestination = NavigationRoutes.ordersScreen) {
@@ -244,7 +240,6 @@ fun ContentScreens(
     customerDataViewModel: CustomerDataViewModel = viewModel(),
     companyDataViewModel: CompanyDataViewModel = viewModel(),
     productDataViewModel: ProductDataViewModel = viewModel(),
-    orderDataViewModel: OrderDataViewModel = viewModel()
 ) {
     NavHost(navHostController, startDestination = NavigationRoutes.ordersScreen) {
 

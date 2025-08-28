@@ -15,7 +15,7 @@ import com.example.documentgenerator.invoicegenerator.module.dataclasses.OrderIt
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Orders
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Product
 
-@Database(entities = [Company::class, Customer::class, Product::class, Order::class, OrderItem::class, Orders::class], version = 1)
+@Database(entities = [Company::class, Customer::class, Product::class,  OrderItem::class, Orders::class], version = 1)
 abstract class AppDatabase :RoomDatabase(){
     companion object {
         const val DB_NAME= "Invoice_db"
@@ -23,7 +23,7 @@ abstract class AppDatabase :RoomDatabase(){
     abstract fun companyDao (): CompanyDao
     abstract fun customerDao(): CustomerDao
     abstract fun productDao(): ProductDao
-    abstract fun orderDao(): OrderDao
+//    abstract fun orderDao(): OrderDao // Order::class
     abstract fun orderItemsDao():OrderItemsDao
 
 

@@ -13,7 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun OrderRowDesign(orderId:Int, customerName:String,note:String, onClick: () -> Unit){
+fun OrderRowDesign(orderId:Int, customerName:String, note:String, onClick: () -> Unit){
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -30,7 +30,7 @@ fun OrderRowDesign(orderId:Int, customerName:String,note:String, onClick: () -> 
             Text("Order ID: $orderId", fontWeight = FontWeight.Bold)
             Text("Customer: $customerName", maxLines = 1)
             if (note.isNotEmpty()) {
-                Text("Note: ${note}", maxLines = 1)
+                Text("Note: $note", maxLines = 1)
             }
         }
     }

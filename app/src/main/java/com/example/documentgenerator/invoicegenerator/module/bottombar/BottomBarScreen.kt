@@ -128,7 +128,7 @@ fun BottomBarScreen(
             customerDataViewModel = customerDataViewModel,
             companyDataViewModel = companyDataViewModel,
             productDataViewModel = productDataViewModel,
-            orderDataViewModel = orderDataViewModel
+//            orderDataViewModel = orderDataViewModel
         )
 
     }

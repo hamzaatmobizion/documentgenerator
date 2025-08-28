@@ -40,7 +40,6 @@ import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.
 import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
-import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
 
