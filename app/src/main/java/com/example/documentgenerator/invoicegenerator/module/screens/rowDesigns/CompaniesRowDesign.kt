@@ -119,7 +119,7 @@ fun CompaniesRowDesign(
 ) {
     Card(shape = RoundedCornerShape(10.dp),
         elevation = CardDefaults.cardElevation(5.dp),
-        modifier = Modifier.clickable { onClick() }
+        modifier = Modifier.fillMaxWidth().padding(4.dp).clickable { onClick() }
     ) {
         Column(
             modifier = Modifier
@@ -132,9 +132,9 @@ fun CompaniesRowDesign(
 //                .fillMaxWidth()
 //                .height(4.dp)
 //            )
-            Row {
+//            Row {
                 Text(
-                    stringResource(R.string.company_name_) + companyName, maxLines = 1
+                    stringResource(R.string.company_name_) + companyName,fontWeight = FontWeight.Bold, maxLines = 1
 //                    fontSize = 12.sp,
 //                    fontWeight = FontWeight.SemiBold,
 //                    color = colorResource(R.color.text_color)
@@ -145,7 +145,7 @@ fun CompaniesRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()

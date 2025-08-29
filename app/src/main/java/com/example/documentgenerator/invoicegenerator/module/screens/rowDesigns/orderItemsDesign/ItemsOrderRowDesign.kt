@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,6 +41,8 @@ fun ItemsOrderRowDesign(
 ) {
     var quantity by remember { mutableStateOf(initialQuantity.toString()) }
     var price by remember { mutableStateOf(selectedItemPrice.toString()) } // Track price as text
+    val hideKeyboard = LocalFocusManager.current
+    val total = (price.toDoubleOrNull() ?: 0.0) * (quantity.toLongOrNull() ?: 0L)
 
     Box(
 //        modifier = Modifier.background(Color.White)
@@ -118,6 +121,7 @@ fun ItemsOrderRowDesign(
             ) {
                 IconButton(
                     onClick = {
+                        hideKeyboard.clearFocus()
                         val current = quantity.toLongOrNull() ?: 0L
                         val newQty = if (current > 0) current - 1 else 0
                         quantity = newQty.toString()
@@ -154,6 +158,7 @@ fun ItemsOrderRowDesign(
 
                 IconButton(
                     onClick = {
+                        hideKeyboard.clearFocus()
                         val current = quantity.toLongOrNull() ?: 0L
                         val newQty = current + 1
                         quantity = newQty.toString()
@@ -168,6 +173,19 @@ fun ItemsOrderRowDesign(
                     )
                 }
             }
+            Spacer(
+                modifier = Modifier
+                    .width(1.dp)
+                    .fillMaxHeight()
+//                    .background(color = colorResource(R.color.main_color))
+            )
+            Text(
+                "$total",
+                fontSize = 11.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(0.25f)
+            )
+
         }
     }
 }

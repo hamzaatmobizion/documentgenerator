@@ -101,7 +101,7 @@ fun CustomerScreen(
 //                .background(color = colorResource(R.color.main_color))
 //                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
 //                .background(color = colorResource(R.color.background_color))
-                .padding(start = 14.dp, end = 14.dp)
+                .padding(start = 10.dp, end = 10.dp)
 //                .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
 //                .padding(start = 10.dp, end = 10.dp)

@@ -7,8 +7,8 @@ import java.util.UUID
 fun generateOrderKey(): String {
     val dateFormat = SimpleDateFormat("yyMMddHHmmss", Locale.getDefault())
     val timestamp = dateFormat.format(Date())
-    return "ORD$timestamp"
-} // output : ORD250813134512
+    return timestamp
+} // output : 250813134512
 
 
 //fun generateOrderKey(): String {

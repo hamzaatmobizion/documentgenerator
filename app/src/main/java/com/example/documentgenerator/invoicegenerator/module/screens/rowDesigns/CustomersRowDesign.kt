@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.documentgenerator.R
 /*
@@ -130,11 +131,14 @@ fun CustomersRowDesign(
     Card(
         shape = RoundedCornerShape(10.dp),
         elevation = CardDefaults.cardElevation(5.dp),
-        modifier = Modifier.clickable { onClick() }
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(4.dp)
+            .clickable { onClick() }
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+//                .fillMaxWidth()
 //                .background(color = colorResource(R.color.main_color))
                 .padding(10.dp)
         ) {
@@ -144,9 +148,9 @@ fun CustomersRowDesign(
 //                .height(4.dp)
 //                .fillMaxWidth()
 //            )
-            Row {
+//            Row {
                 Text(
-                    stringResource(R.string.customer_name_) + customerName, maxLines = 1
+                    stringResource(R.string.customer_name_) + customerName,fontWeight = FontWeight.Bold, maxLines = 1
 //                    fontSize = 12.sp,
 //                    fontWeight = FontWeight.SemiBold,
 //                    color = colorResource(R.color.text_color)
@@ -157,7 +161,7 @@ fun CustomersRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .height(4.dp)
@@ -174,7 +178,7 @@ fun CustomersRowDesign(
 //                .height(4.dp)
 //                .fillMaxWidth()
 //            )
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.customer_address_) + customerAddress, maxLines = 1
 //                    fontSize = 12.sp,
@@ -187,7 +191,7 @@ fun CustomersRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .height(4.dp)
@@ -204,7 +208,7 @@ fun CustomersRowDesign(
 //                .height(4.dp)
 //                .fillMaxWidth()
 //            )
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.contact_number_) + customerContactNumber, maxLines = 1
 //                    fontSize = 12.sp,
@@ -217,7 +221,7 @@ fun CustomersRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .height(4.dp)

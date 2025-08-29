@@ -28,6 +28,8 @@ fun OrderRowDesign(orderId:Int, customerName:String, note:String, onClick: () ->
             10.dp
         )) {
             Text("Order ID: $orderId", fontWeight = FontWeight.Bold)
+            Text("Order key: ")
+            Text("Create at: ")
             Text("Customer: $customerName", maxLines = 1)
             if (note.isNotEmpty()) {
                 Text("Note: $note", maxLines = 1)

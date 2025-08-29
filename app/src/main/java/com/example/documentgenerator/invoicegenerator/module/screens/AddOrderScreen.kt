@@ -15,8 +15,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,11 +43,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.OrderItem
+import com.example.documentgenerator.invoicegenerator.module.generateUniqueKey.generateOrderKey
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
+import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.AddItemsDropDown
 import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.AddItemsDropDownForRow
+import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.CustomerDropDown
 import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.CustomersDropDownRow
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.ItemsOrderHeaderDesign
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.ItemsOrderRowDesign
+import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.TotalAmount
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 
 
@@ -56,6 +62,13 @@ fun AddOrderScreen(
     orderItemDataViewModel: OrderItemsDataViewModel = viewModel()
 ) {
 //    var orderKey by remember { mutableStateOf("") }
+    // Generate order key only when creating a new order
+    val orderKey = remember {
+        mutableStateOf(
+            orderId?.let { "" } ?: generateOrderKey()
+        )
+    }
+
     var customerNote by remember { mutableStateOf("") }
     var selectedCustomerName by remember { mutableStateOf("Customer Name") }
     val selectedProductItem = remember { mutableStateListOf<OrderItem>() }
@@ -117,133 +130,155 @@ fun AddOrderScreen(
                 .fillMaxSize()
                 .padding(top = 20.dp, start = 10.dp, end = 10.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 10.dp)
-            ) {
-
-                Text(
-                    selectedCustomerName, fontSize = 20.sp, textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .weight(.8f)
-                        .padding(10.dp)
-                )
-                IconButton(onClick = {
-                    addItemsDropDown = false
-                    hideKeyboard.clearFocus()
-                    showCustomersDropDown = !showCustomersDropDown
-                }) {
-                    Icon(
-                        imageVector = if (showCustomersDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
-                        contentDescription = "CustomerArrowDropDown",
-                    )
-
-                }
-            }
-            if (showCustomersDropDown) {
-                CustomersDropDownRow {
-                    selectedCustomerName = it
-                    showCustomersDropDown = false
-                }
-            }
-            BasicTextField(
-                value = customerNote,
-                onValueChange = {
-                    customerNote = it
-                    showCustomersDropDown = false
-                },
-                singleLine = true,
-                textStyle = TextStyle(
-                    fontSize = 20.sp,
-                ),
+            OutlinedTextField(
+                value = orderKey.value,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("OrderKey") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp, start = 10.dp, end = 10.dp)
-                    .onFocusChanged {
-                        showCustomersDropDown = false
-                        addItemsDropDown = false
-                    },
-                decorationBox = { innerTextField ->
-                    if (customerNote.isEmpty()) {
-                        Text(
-                            text = "Enter note optional...",
-                            color = Color.LightGray,
-                            fontSize = 16.sp
-                        )
-                    }
-                    innerTextField() // Shows the user input
-                }
             )
+//            Row(
+//                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+//                    .fillMaxWidth()
+//                    .padding(top = 10.dp)
+//            ) {
 
-//            OutlinedTextField(
-//                value = customerNote,
-//                onValueChange = {customerNote=it},
-//                singleLine = true,
-//                textStyle = TextStyle(fontSize = 16.sp),
-//                label = {
-//                    Text("Note")
-//                },
-//                placeholder = {
-//                    Text("note optional...",
-////                        color = Color.LightGray
+//                Text(
+//                    selectedCustomerName, fontSize = 20.sp, textAlign = TextAlign.Start,
+//                    modifier = Modifier
+//                        .weight(.8f)
+//                        .padding(10.dp)
+//                )
+//                IconButton(onClick = {
+//                    addItemsDropDown = false
+//                    hideKeyboard.clearFocus()
+//                    showCustomersDropDown = !showCustomersDropDown
+//                }) {
+//                    Icon(
+//                        imageVector = if (showCustomersDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
+//                        contentDescription = "CustomerArrowDropDown",
 //                    )
+//
+//                }
+
+                CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {selectedCustomerName=it})
+//            }
+//            if (showCustomersDropDown) {
+////                CustomersDropDownRow {
+////                    selectedCustomerName = it
+////                    showCustomersDropDown = false
+////                }
+//                CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {
+//                    selectedCustomerName =it
+//                })
+//            }
+//            BasicTextField(
+//                value = customerNote,
+//                onValueChange = {
+//                    customerNote = it
+//                    showCustomersDropDown = false
 //                },
-////                colors = TextFieldDefaults.colors(
-////                    focusedLabelColor = colorResource(R.color.text_color),
-////                    unfocusedLabelColor = colorResource(R.color.text_color),
-////                    focusedContainerColor = colorResource(R.color.background_color),
-////                    unfocusedContainerColor = colorResource(R.color.main_color),
-////                    focusedTextColor = colorResource(R.color.text_color),
-////                    unfocusedTextColor = colorResource(R.color.text_color),
-////                    focusedIndicatorColor = colorResource(R.color.text_color),
-////                    unfocusedIndicatorColor = colorResource(R.color.background_color),
-////                    cursorColor = colorResource(R.color.text_color)
-////                ),
+//                singleLine = true,
+//                textStyle = TextStyle(
+//                    fontSize = 20.sp,
+//                ),
 //                modifier = Modifier
 //                    .fillMaxWidth()
-//                    .padding()
+//                    .padding(top = 20.dp, bottom = 20.dp, start = 10.dp, end = 10.dp)
+//                    .onFocusChanged {
+//                        showCustomersDropDown = false
+//                        addItemsDropDown = false
+//                    },
+//                decorationBox = { innerTextField ->
+//                    if (customerNote.isEmpty()) {
+//                        Text(
+//                            text = "Enter note optional...",
+//                            color = Color.LightGray,
+//                            fontSize = 16.sp
+//                        )
+//                    }
+//                    innerTextField() // Shows the user input
+//                }
 //            )
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+            OutlinedTextField(
+                value = customerNote,
+                onValueChange = {customerNote=it},
+                singleLine = true,
+                textStyle = TextStyle(fontSize = 16.sp),
+                label = {
+                    Text("Note")
+                },
+                placeholder = {
+                    Text("note optional...",
+//                        color = Color.LightGray
+                    )
+                },
+//                colors = TextFieldDefaults.colors(
+//                    focusedLabelColor = colorResource(R.color.text_color),
+//                    unfocusedLabelColor = colorResource(R.color.text_color),
+//                    focusedContainerColor = colorResource(R.color.background_color),
+//                    unfocusedContainerColor = colorResource(R.color.main_color),
+//                    focusedTextColor = colorResource(R.color.text_color),
+//                    unfocusedTextColor = colorResource(R.color.text_color),
+//                    focusedIndicatorColor = colorResource(R.color.text_color),
+//                    unfocusedIndicatorColor = colorResource(R.color.background_color),
+//                    cursorColor = colorResource(R.color.text_color)
+//                ),
+                modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp)
-            ) {
-                Text(
-                    "Add items", textAlign = TextAlign.Start, fontSize = 20.sp,
-                    modifier = Modifier
-                        .weight(.8f)
-                        .padding(10.dp)
+                    .padding()
+            )
+            AddItemsDropDown { productId, description, price, quantity ->
+                selectedProductItem.add(
+                    OrderItem(orderId = 0, productId = productId, description = description, price = price, quantity = 1)
                 )
-                IconButton(onClick = {
-                    showCustomersDropDown = false
-                    hideKeyboard.clearFocus()
-                    addItemsDropDown = !addItemsDropDown
-                }) {
-                    Icon(
-                        imageVector = if (addItemsDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
-                        contentDescription = "add_items_drop_down",
-                    )
-                }
             }
-            if (addItemsDropDown) {
 
-                AddItemsDropDownForRow { orderKey, description, price, quantity ->
-                    selectedProductItem.add(
-                        OrderItem(
-                            orderId = 0, // will be set in ViewModel
-                            productId = orderKey,
-                            description = description,
-                            price = price,
-                            quantity = quantity
-                        )
-                    )
-                    addItemsDropDown = false
-                }
-            }
+//            Row(
+//                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+//                    .fillMaxWidth()
+//                    .padding(top = 10.dp)
+//            ) {
+//                Text(
+//                    "Add items", textAlign = TextAlign.Start, fontSize = 20.sp,
+//                    modifier = Modifier
+//                        .weight(.8f)
+//                        .padding(10.dp)
+//                )
+//                IconButton(onClick = {
+//                    showCustomersDropDown = false
+//                    hideKeyboard.clearFocus()
+//                    addItemsDropDown = !addItemsDropDown
+//                }) {
+//                    Icon(
+//                        imageVector = if (addItemsDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
+//                        contentDescription = "add_items_drop_down",
+//                    )
+//                }
+//            }
+//            if (addItemsDropDown) {
+//
+//                AddItemsDropDownForRow { productId, description, price, quantity ->
+//                    selectedProductItem.add(
+//                        OrderItem(
+//                            orderId = 0, // will be set in ViewModel
+//                            productId = productId,
+//                            description = description,
+//                            price = price,
+//                            quantity = quantity
+//                        )
+//                    )
+//                    addItemsDropDown = false
+//                }
+//            }
             if (selectedProductItem.isNotEmpty()) {
                 LazyColumn {
+                    val totalAmount = selectedProductItem.sumOf {
+                        (it.price ?: 0.0) * (it.quantity ?: 0L)
+                    }
+
                     item {
                         ItemsOrderHeaderDesign()
                     }
@@ -276,7 +311,9 @@ fun AddOrderScreen(
                             }
                         }
                     }
-
+                    item {
+                        TotalAmount(totalAmount)
+                    }
                     item {
 
 //                        SaveItemsButton(onClick = {

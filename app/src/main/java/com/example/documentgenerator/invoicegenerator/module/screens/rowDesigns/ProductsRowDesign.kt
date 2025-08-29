@@ -169,10 +169,14 @@ fun ProductsRowDesign(
 ) {
     Card(
         elevation = CardDefaults.cardElevation(5.dp),
-        modifier = Modifier.clickable { onClick() }) {
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(4.dp)
+            .clickable { onClick() }
+    ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+//                .fillMaxWidth()
 //                .background(color = colorResource(R.color.main_color))
                 .padding(10.dp)
         ) {
@@ -181,9 +185,11 @@ fun ProductsRowDesign(
 //                .fillMaxWidth()
 //                .height(4.dp)
 //            )
-            Row {
+//            Row {
                 Text(
-                    stringResource(R.string.product_name_) + productName, maxLines = 1
+                    stringResource(R.string.product_name_) + productName,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1
 //                    fontSize = 12.sp,
 //                    fontWeight = FontWeight.SemiBold,
 //                    color = colorResource(R.color.text_color)
@@ -194,7 +200,7 @@ fun ProductsRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()
@@ -212,7 +218,7 @@ fun ProductsRowDesign(
 //                .height(4.dp)
 //            )
 
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.product_description_) + productDescription, maxLines = 1
 //                    fontSize = 12.sp,
@@ -225,7 +231,7 @@ fun ProductsRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()
@@ -242,7 +248,7 @@ fun ProductsRowDesign(
 //                .fillMaxWidth()
 //                .height(4.dp)
 //            )
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.product_price_) + "${productPrice}", maxLines = 1
 //                    fontSize = 12.sp,
@@ -255,7 +261,7 @@ fun ProductsRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()
@@ -272,7 +278,7 @@ fun ProductsRowDesign(
 //                .fillMaxWidth()
 //                .height(4.dp)
 //            )
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.product_quantity_) + "$productQuantity", maxLines = 1
 //                    fontSize = 12.sp,
@@ -285,7 +291,7 @@ fun ProductsRowDesign(
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()

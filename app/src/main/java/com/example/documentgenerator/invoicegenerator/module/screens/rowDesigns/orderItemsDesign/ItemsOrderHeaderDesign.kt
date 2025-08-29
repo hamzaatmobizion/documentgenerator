@@ -31,13 +31,39 @@ fun ItemsOrderHeaderDesign(){
                 .height(13.dp)
 //                .background(color = colorResource(R.color.main_color))
             )
-            Text("Product Price", fontSize = 11.sp,fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
+            Text("Price", fontSize = 11.sp,fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
             Spacer(modifier = Modifier
                 .width(1.dp)
                 .height(13.dp)
 //                .background(color = colorResource(R.color.main_color))
             )
             Text("Quantity", fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
+            Text("Total", fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.25f))
         }
     }
 }
+
+//@Composable
+//fun TotalAmount(totalAmount: Double=20.0){
+//    Box (modifier = Modifier.padding(top = 10.dp)
+////        .background(color = Color.White)
+//    ){
+//        Spacer(modifier = Modifier
+//            .fillMaxWidth()
+//            .height(10.dp)
+//        )
+//        Row (modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)){
+//            Text("Total amount", fontSize = 12.sp, fontWeight = FontWeight.Bold,  textAlign = TextAlign.Center, modifier = Modifier.weight(.5f))
+//            Spacer(modifier = Modifier
+//                .width(1.dp)
+//                .height(13.dp)
+////                .background(color = colorResource(R.color.main_color))
+//            )
+//            Text("$totalAmount", fontSize = 12.sp,fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.40f))
+//        }
+//        Spacer(modifier = Modifier
+//            .fillMaxWidth()
+//            .height(10.dp)
+//        )
+//    }
+//}
