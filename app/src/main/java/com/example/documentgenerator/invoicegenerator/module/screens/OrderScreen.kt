@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -178,6 +179,16 @@ fun OrderScreen(
     orderItemsViewModel: OrderItemsDataViewModel = viewModel()
 ) {
     val ordersList by orderItemsViewModel.getAllOrders().collectAsStateWithLifecycle(emptyList())
+    val allOrderItems by orderItemsViewModel.getOrderItems().collectAsState(initial = emptyList())
+
+    val orderAmounts = remember(ordersList, allOrderItems) {
+        ordersList.associateWith { order ->
+            allOrderItems
+                .filter { it.orderId == order.orderId }
+                .sumOf { (it.price ?: 0.0) * (it.quantity ?: 0L) }
+        }
+    }
+
 
     SetStatusBarColor(color = Color.White, darkIcons = true)
 
@@ -208,14 +219,18 @@ fun OrderScreen(
             items(ordersList) { order ->
                 Spacer(modifier = Modifier.height(5.dp))
 
-                OrderRowDesign(
-                    orderId = order.orderId,
-                    customerName = order.customerName,
-                    note = order.note,
-                    onClick = {
-                        parentNavController.navigate(NavigationRoutes.AddOrderScreen+"/${order.orderId}")
-                    }
-                )
+//                OrderRowDesign(
+//                    orderId = order.orderId,
+//                    customerName = order.customerName,
+//                    note = order.note,
+//                    onClick = {
+//                        parentNavController.navigate(NavigationRoutes.AddOrderScreen+"/${order.orderId}")
+//                    }
+//                )
+                val amount = orderAmounts[order] ?: 0.0
+                OrderRowDesign(order = order, totalAmount = amount) {
+                    parentNavController.navigate(NavigationRoutes.AddOrderScreen + "/${order.orderId}")
+                }
 //                Card(
 //                    modifier = Modifier
 //                        .fillMaxWidth()

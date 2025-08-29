@@ -3,6 +3,7 @@ package com.example.documentgenerator.invoicegenerator.module.dataclasses
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.documentgenerator.invoicegenerator.module.helperFunctions.formatDate
 
 
 @Entity(tableName = "order")
@@ -18,10 +19,13 @@ data class Order(
 
 @Entity(tableName = "orders")
 data class Orders(
-   @PrimaryKey(autoGenerate = true)
-   val orderId: Int = 0,
+   @PrimaryKey(autoGenerate = true) val orderId: Int = 0,
    val customerName: String,
-   val note: String
+   val note: String,
+   val orderKey: String,
+   val createdAt :String = formatDate(System.currentTimeMillis()),
+   val modifyAt: String = formatDate(System.currentTimeMillis()),
+   val totalAmount : Double
 )
 
 

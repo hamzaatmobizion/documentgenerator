@@ -75,6 +75,7 @@ dependencies {
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.35.0-alpha") // use latest
     implementation("androidx.compose.foundation:foundation:1.6.0") // or latest stable
     implementation("androidx.compose.material:material-icons-extended:1.6.0") // or latest version
+    implementation("androidx.compose.material3:material3:1.2.1")
 
 
 

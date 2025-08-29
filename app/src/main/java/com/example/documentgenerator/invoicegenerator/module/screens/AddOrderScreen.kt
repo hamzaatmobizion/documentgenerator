@@ -80,6 +80,7 @@ fun AddOrderScreen(
     var addItemsDropDown by remember { mutableStateOf(false) }
     val hideKeyboard = LocalFocusManager.current
 
+    val isEditing = orderId != null
     val selectedOrder by orderId?.let {
         orderItemDataViewModel.getOrderById(it).collectAsStateWithLifecycle(null)
     } ?: remember { mutableStateOf(null) }
@@ -104,6 +105,7 @@ fun AddOrderScreen(
         if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
             selectedCustomerName = selectedOrder!!.customerName
             customerNote = selectedOrder!!.note
+            orderKey.value =selectedOrder!!.orderKey
             selectedProductItem.clear()
             selectedProductItem.addAll(existingOrderItems)
             hasLoaded.value = true
@@ -121,7 +123,7 @@ fun AddOrderScreen(
                 })
             }) {
         Text(
-            "Add Order", fontWeight = FontWeight.Bold, fontSize = 20.sp,
+            if (isEditing)"Modify Order" else "Add Order", fontWeight = FontWeight.Bold, fontSize = 20.sp,
             modifier = Modifier.padding(top = 50.dp, bottom = 20.dp)
         )
 
@@ -138,69 +140,8 @@ fun AddOrderScreen(
                 modifier = Modifier
                     .fillMaxWidth()
             )
-//            Row(
-//                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
-//                    .fillMaxWidth()
-//                    .padding(top = 10.dp)
-//            ) {
-
-//                Text(
-//                    selectedCustomerName, fontSize = 20.sp, textAlign = TextAlign.Start,
-//                    modifier = Modifier
-//                        .weight(.8f)
-//                        .padding(10.dp)
-//                )
-//                IconButton(onClick = {
-//                    addItemsDropDown = false
-//                    hideKeyboard.clearFocus()
-//                    showCustomersDropDown = !showCustomersDropDown
-//                }) {
-//                    Icon(
-//                        imageVector = if (showCustomersDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
-//                        contentDescription = "CustomerArrowDropDown",
-//                    )
-//
-//                }
 
                 CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {selectedCustomerName=it})
-//            }
-//            if (showCustomersDropDown) {
-////                CustomersDropDownRow {
-////                    selectedCustomerName = it
-////                    showCustomersDropDown = false
-////                }
-//                CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {
-//                    selectedCustomerName =it
-//                })
-//            }
-//            BasicTextField(
-//                value = customerNote,
-//                onValueChange = {
-//                    customerNote = it
-//                    showCustomersDropDown = false
-//                },
-//                singleLine = true,
-//                textStyle = TextStyle(
-//                    fontSize = 20.sp,
-//                ),
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .padding(top = 20.dp, bottom = 20.dp, start = 10.dp, end = 10.dp)
-//                    .onFocusChanged {
-//                        showCustomersDropDown = false
-//                        addItemsDropDown = false
-//                    },
-//                decorationBox = { innerTextField ->
-//                    if (customerNote.isEmpty()) {
-//                        Text(
-//                            text = "Enter note optional...",
-//                            color = Color.LightGray,
-//                            fontSize = 16.sp
-//                        )
-//                    }
-//                    innerTextField() // Shows the user input
-//                }
-//            )
 
             OutlinedTextField(
                 value = customerNote,
@@ -215,17 +156,6 @@ fun AddOrderScreen(
 //                        color = Color.LightGray
                     )
                 },
-//                colors = TextFieldDefaults.colors(
-//                    focusedLabelColor = colorResource(R.color.text_color),
-//                    unfocusedLabelColor = colorResource(R.color.text_color),
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    focusedIndicatorColor = colorResource(R.color.text_color),
-//                    unfocusedIndicatorColor = colorResource(R.color.background_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding()
@@ -235,44 +165,6 @@ fun AddOrderScreen(
                     OrderItem(orderId = 0, productId = productId, description = description, price = price, quantity = 1)
                 )
             }
-
-//            Row(
-//                verticalAlignment = Alignment.CenterVertically, modifier = Modifier
-//                    .fillMaxWidth()
-//                    .padding(top = 10.dp)
-//            ) {
-//                Text(
-//                    "Add items", textAlign = TextAlign.Start, fontSize = 20.sp,
-//                    modifier = Modifier
-//                        .weight(.8f)
-//                        .padding(10.dp)
-//                )
-//                IconButton(onClick = {
-//                    showCustomersDropDown = false
-//                    hideKeyboard.clearFocus()
-//                    addItemsDropDown = !addItemsDropDown
-//                }) {
-//                    Icon(
-//                        imageVector = if (addItemsDropDown) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
-//                        contentDescription = "add_items_drop_down",
-//                    )
-//                }
-//            }
-//            if (addItemsDropDown) {
-//
-//                AddItemsDropDownForRow { productId, description, price, quantity ->
-//                    selectedProductItem.add(
-//                        OrderItem(
-//                            orderId = 0, // will be set in ViewModel
-//                            productId = productId,
-//                            description = description,
-//                            price = price,
-//                            quantity = quantity
-//                        )
-//                    )
-//                    addItemsDropDown = false
-//                }
-//            }
             if (selectedProductItem.isNotEmpty()) {
                 LazyColumn {
                     val totalAmount = selectedProductItem.sumOf {
@@ -282,13 +174,6 @@ fun AddOrderScreen(
                     item {
                         ItemsOrderHeaderDesign()
                     }
-//                    items(selectedProductItem) { selectedProduct ->
-//                        ItemsRowDesign(
-//                            selectedItemName = selectedProduct.name,
-//                            selectedItemPrice = selectedProduct.price,
-//                            initialQuantity = selectedProduct.quantity
-//                        )
-//                    }
                     itemsIndexed(selectedProductItem) { index, selectedProduct ->
                         selectedProduct.description?.let { description ->
                             selectedProduct.price?.let { price ->
@@ -316,13 +201,6 @@ fun AddOrderScreen(
                     }
                     item {
 
-//                        SaveItemsButton(onClick = {
-//                            orderItemDataViewModel.insertOrderItemData(
-//                                selectedCustomerName,
-//                                customerNote,
-//                                selectedProductItem.toList()
-//                            )
-//                        })
                         SaveOrderItemsButton(onClick = {
                             hideKeyboard.clearFocus()
                             if (orderId == null) {
@@ -330,6 +208,7 @@ fun AddOrderScreen(
                                 orderItemDataViewModel.insertOrderItemData(
                                     selectedCustomerName,
                                     customerNote,
+                                    totalAmount,
                                     selectedProductItem.toList()
                                 )
                             } else {
@@ -338,6 +217,7 @@ fun AddOrderScreen(
                                     orderId,
                                     selectedCustomerName,
                                     customerNote,
+                                    totalAmount,
                                     selectedProductItem.toList()
                                 )
                             }

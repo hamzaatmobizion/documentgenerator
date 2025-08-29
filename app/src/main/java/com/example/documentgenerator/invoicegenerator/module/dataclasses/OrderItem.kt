@@ -46,7 +46,8 @@ data class OrderItem(
     @ColumnInfo(name = "product_Id") val productId: Int,     // Product ID
     val description: String? = null,
     val price: Double? = null,
-    val quantity: Long? = null
+    val quantity: Long? = null,
+    val totalPriceOfEachItem: Double? =null
 )
 
 

@@ -65,11 +65,20 @@ interface OrderItemsDao {
     @Insert
     fun insertOrder(order: Orders): Long
 
-    @Insert
-    fun insertOrderItems(items: List<OrderItem>)
-
     @Update
     suspend fun updateOrder(order: Orders)
+
+    @Query("SELECT * FROM orders WHERE orderId = :order_id")
+    fun getOrderByIdOnce(order_id: Int):Orders
+
+    @Query("SELECT * FROM orders WHERE orderId = :orderId")
+    fun getOrderById(orderId: Int): Flow<Orders>
+
+    @Query("DELETE FROM orders WHERE orderId = :orderId")
+    suspend fun deleteOrder(orderId: Int)
+
+    @Insert
+    fun insertOrderItems(items: List<OrderItem>)
 
     @Update
     suspend fun updateOrderItems(items: List<OrderItem>)
@@ -77,15 +86,11 @@ interface OrderItemsDao {
     @Query("SELECT * FROM orderItem")
     fun getOrderItems(): Flow<List<OrderItem>>
 
-    @Query("SELECT * FROM orders WHERE orderId = :orderId")
-    fun getOrderById(orderId: Int): Flow<Orders>
-
     @Query("SELECT * FROM orderItem WHERE order_id = :orderId")
     fun getOrderItemsByOrderId(orderId: Int): Flow<List<OrderItem>>
 
     @Query("DELETE FROM orderItem WHERE order_id = :orderId")
     suspend fun deleteOrderItemsByOrderId(orderId: Int)
 
-    @Query("DELETE FROM orders WHERE orderId = :orderId")
-    suspend fun deleteOrder(orderId: Int)
+
 }

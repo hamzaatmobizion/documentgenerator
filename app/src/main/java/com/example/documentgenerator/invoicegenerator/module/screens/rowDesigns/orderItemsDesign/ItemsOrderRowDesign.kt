@@ -1,5 +1,6 @@
 package com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -45,7 +47,7 @@ fun ItemsOrderRowDesign(
     val total = (price.toDoubleOrNull() ?: 0.0) * (quantity.toLongOrNull() ?: 0L)
 
     Box(
-//        modifier = Modifier.background(Color.White)
+        modifier = Modifier.background(Color.White)
     ) {
         Spacer(
             modifier = Modifier
