@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun TotalAmount(totalAmount: Double=20.0){
+fun TotalAmount(totalAmount: Double=0.0){
     Box (modifier = Modifier.padding(top = 10.dp)
 //        .background(color = Color.White)
     ){

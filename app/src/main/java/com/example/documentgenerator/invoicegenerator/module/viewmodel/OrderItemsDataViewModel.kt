@@ -226,4 +226,14 @@ class OrderItemsDataViewModel : ViewModel() {
             orderItemDataDao.deleteOrder(orderId)
         }
     }
+//    fun deleteOrderItem(orderItemId :Int){
+//        viewModelScope.launch(Dispatchers.IO) {
+//            orderItemDataDao.deleteOrderItemsByOrderId(orderItemId)
+//        }
+//    }
+    fun deleteOrderItem(orderItem: OrderItem){
+        viewModelScope.launch(Dispatchers.IO) {
+            orderItemDataDao.deleteOrderItem(orderItem)
+        }
+    }
 }

@@ -47,7 +47,7 @@ fun ItemsOrderRowDesign(
     val total = (price.toDoubleOrNull() ?: 0.0) * (quantity.toLongOrNull() ?: 0L)
 
     Box(
-        modifier = Modifier.background(Color.White)
+//        modifier = Modifier.background(Color.White)
     ) {
         Spacer(
             modifier = Modifier
@@ -77,7 +77,8 @@ fun ItemsOrderRowDesign(
             Text(
                 selectedItemName,
                 fontSize = 11.sp,
-                modifier = Modifier.weight(0.5f)
+                maxLines = 2,
+                modifier = Modifier.weight(0.5f).padding(top = 5.dp)
             )
 
             Spacer(

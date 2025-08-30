@@ -92,5 +92,7 @@ interface OrderItemsDao {
     @Query("DELETE FROM orderItem WHERE order_id = :orderId")
     suspend fun deleteOrderItemsByOrderId(orderId: Int)
 
+    @Delete
+    fun deleteOrderItem(orderItem: OrderItem)
 
 }
