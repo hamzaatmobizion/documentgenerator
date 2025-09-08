@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 //class OrderItemsDataViewModel:ViewModel() {
@@ -234,6 +235,41 @@ class OrderItemsDataViewModel : ViewModel() {
     fun deleteOrderItem(orderItem: OrderItem){
         viewModelScope.launch(Dispatchers.IO) {
             orderItemDataDao.deleteOrderItem(orderItem)
+        }
+    }
+
+    fun deleteOrderItemAndUpdateTotal(
+        orderItem: OrderItem,
+        customerName: String,
+        note: String
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            // Skip DB operations if orderId is invalid (unsaved item)
+            if (orderItem.orderId == 0) return@launch
+
+            // 1. Delete the selected item
+            orderItemDataDao.deleteOrderItem(orderItem)
+
+            //  Get remaining order items from DB
+            val remainingItems = orderItemDataDao.getOrderItemsByOrderId(orderItem.orderId)
+                .first() // collect the Flow synchronously
+
+            //  Calculate total only from remaining items
+            val updatedTotal = remainingItems.sumOf {
+                (it.price ?: 0.0) * (it.quantity ?: 0L)
+            }
+
+            //  Get the order from DB
+            val existingOrder = orderItemDataDao.getOrderByIdOnce(orderItem.orderId)
+
+            //  Safety check
+            val updatedOrder = existingOrder.copy(
+                customerName = customerName,
+                note = note,
+                totalAmount = updatedTotal,
+                modifyAt = formatDate(System.currentTimeMillis())
+            )
+            orderItemDataDao.updateOrder(updatedOrder)
         }
     }
 }

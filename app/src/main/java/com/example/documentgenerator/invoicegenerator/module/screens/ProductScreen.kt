@@ -1,6 +1,8 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,16 +14,27 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -54,8 +67,17 @@ fun ProductScreen(
         price = 84732.0,
         productQuantity = 10
     )
+    val hideKeyboard = LocalFocusManager.current
     val productsList by productDataViewModel.getAllProducts()
         .collectAsStateWithLifecycle(emptyList())
+    var searchQuery by remember { mutableStateOf("") }
+    val filterList = remember(searchQuery, productsList) {
+        if (searchQuery.isBlank()) productsList
+        else productsList.filter {
+            it.productName.contains(searchQuery, ignoreCase = true) ||
+                    it.productDescription.contains(searchQuery, ignoreCase = true)
+        }
+    }
 //    LaunchedEffect(Unit) {
 //        productDataViewModel.updateProductData(product)
 
@@ -67,12 +89,21 @@ fun ProductScreen(
 //    ) // working correct
 
 //    }
+    BackHandler(enabled = searchQuery.isNotBlank()) {
+        searchQuery=""
+        hideKeyboard.clearFocus()
+    }
     SetStatusBarColor(color = Color.White, darkIcons = true)
     Column(
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
+            .pointerInput(Unit){
+                detectTapGestures(onTap = {
+                    hideKeyboard.clearFocus()
+                })
+            }
 //            .background(color = colorResource(R.color.main_color))
     ) {
 
@@ -83,43 +114,74 @@ fun ProductScreen(
 //    Text(text = "Product Price: ${product.price}")
 //    Text(text = "Product Quantity: ${product.productQuantity}")
 
-        Text(
-            stringResource(R.string.products_list),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-//            color = colorResource(R.color.text_color),
+//        Text(
+//            stringResource(R.string.products_list),
+//            fontSize = 20.sp,
+//            fontWeight = FontWeight.Bold,
+////            color = colorResource(R.color.text_color),
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(top = 20.dp, bottom = 20.dp),
+//            textAlign = TextAlign.Center
+//        )
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            label = { Text("Search product") },
+            placeholder = { Text("Search product...") },
+            singleLine = true,
+            readOnly = false,
+            trailingIcon = {
+                if (searchQuery.isNotBlank() && filterList.isEmpty()) {
+                    IconButton(onClick = {
+                        searchQuery = ""
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Filled.Close, contentDescription = "clear_search_text")
+                    }
+                } else {
+                    IconButton(onClick = {
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Filled.Search, contentDescription = "search_button")
+                    }
+                }
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 20.dp, bottom = 20.dp),
-            textAlign = TextAlign.Center
+                .padding(start = 15.dp, end = 15.dp, top = 10.dp, bottom = 10.dp)
         )
+        if (filterList.isEmpty() && searchQuery.isNotBlank()){
+            Text("No product found")
+        }else {
 
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
 //                .background(color = colorResource(R.color.main_color))
 //                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
 //                .background(color = colorResource(R.color.background_color))
-                .padding(start = 10.dp, end = 10.dp)
+                    .padding(start = 10.dp, end = 10.dp)
 //                .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
 //                .padding(start = 10.dp, end = 10.dp)
-        ) {
-            items(productsList.reversed()) { products ->
+            ) {
+//                items(productsList.reversed()) { products ->
+                items(filterList.reversed()) { products ->
 //                Text(text = "Product Id: ${products.productId}")
 //                Text(text = "Product Name: ${products.productName}")
-                Spacer(modifier = Modifier.height(10.dp))
-                ProductsRowDesign(
-                    productName = products.productName,
-                    productDescription = products.productDescription,
-                    productPrice = products.price,
-                    productQuantity = products.productQuantity,
-                    onClick = {
-                        parentNavController.navigate(NavigationRoutes.AddProductScreen + "/${products.productId}")
-                    }
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                /*
+                    Spacer(modifier = Modifier.height(5.dp))
+                    ProductsRowDesign(
+                        productName = products.productName,
+                        productDescription = products.productDescription,
+                        productPrice = products.price,
+                        productQuantity = products.productQuantity,
+                        onClick = {
+                            parentNavController.navigate(NavigationRoutes.AddProductScreen + "/${products.productId}")
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(5.dp))
+                    /*
                 Text(buildAnnotatedString { withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)){
                     append("Product Name: ")
                 }
@@ -159,6 +221,7 @@ fun ProductScreen(
                 }
                 Spacer(modifier = Modifier.height(20.dp))
                 */
+                }
             }
         }
     }

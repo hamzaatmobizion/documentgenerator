@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,8 +23,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Divider
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -164,13 +169,22 @@ fun AddItemsDropDown(
     val productList by productDataViewModel.getAllProducts()
         .collectAsStateWithLifecycle(emptyList())
 
-    var expand by remember { mutableStateOf(false) }
+//    var expand by remember { mutableStateOf(false) }
     var selectedProductName by remember { mutableStateOf("Add Items") }
     val hideKeyboard = LocalFocusManager.current
+    var expanded by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
 
+    val filteredList = remember(searchQuery, productList) {
+        if (searchQuery.isBlank()) productList
+        else productList.filter {
+            it.productName.contains(searchQuery, ignoreCase = true) ||
+                    it.productDescription.contains(searchQuery, ignoreCase = true)
+        }
+    }
     ExposedDropdownMenuBox(
-        expanded = expand,
-        onExpandedChange = { expand = !expand }
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded }
     ) {
         hideKeyboard.clearFocus()
         Box(
@@ -179,7 +193,7 @@ fun AddItemsDropDown(
                 .fillMaxWidth()
                 .padding(top = 10.dp)
                 .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
-                .clickable { expand = true }
+                .clickable { expanded = true }
                 .padding(16.dp)
         ) {
             Row(
@@ -191,48 +205,80 @@ fun AddItemsDropDown(
                     text = "Add Items",
                     fontSize = 16.sp
                 )
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expand)
+                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             }
         }
 
-        ExposedDropdownMenu(
-            expanded = expand,
-            onDismissRequest = { expand = false },
-            modifier = Modifier.height(300.dp)
+//        ExposedDropdownMenu(
+//            expanded = expand,
+//            onDismissRequest = { expand = false },
+//            modifier = Modifier.height(300.dp)
+//        )
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = {
+                expanded = false
+                searchQuery = ""
+            },
+            modifier = Modifier
+                .fillMaxSize()
+//                .heightIn(max = 300.dp)
         ) {
-            productList.forEach { product ->
+            // Search field INSIDE dropdown
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = {
+                    searchQuery = it
+                },
+                label = { Text("Add Items") }, placeholder = { Text("Search product...") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                singleLine = true,
+                readOnly = false
+            )
+            if (filteredList.isEmpty()) {
                 DropdownMenuItem(
-                    text = {
-                        Column {
-                            Text(
-                                text = stringResource(R.string.product_name_) + product.productName,
-                                fontWeight = FontWeight.Bold, maxLines = 1
-                            )
-                            Text(
-                                text = stringResource(R.string.product_description_) + product.productDescription,
-                                fontSize = 12.sp,
-                                color = Color.Gray,
-                                maxLines = 1
-                            )
-                            Text(
-                                text = stringResource(R.string.product_price_) + "${product.price}",
-                                fontSize = 12.sp,
-                                color = Color.Gray,
-                                maxLines = 1
-                            )
-                        }
-                    },
-                    onClick = {
-                        selectedProductName = product.productName
-                        showSelectedItem(
-                            product.productId,
-                            product.productName,
-                            product.price,
-                            product.productQuantity
-                        )
-                        expand = false
-                    }
+                    text = { Text("No product found") },
+                    onClick = {},
+                    enabled = false
                 )
+            } else {
+                filteredList.forEach { product ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.product_name_) + product.productName,
+                                    fontWeight = FontWeight.Bold, maxLines = 1
+                                )
+                                Text(
+                                    text = stringResource(R.string.product_description_) + product.productDescription,
+                                    fontSize = 12.sp,
+                                    color = Color.Gray,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = stringResource(R.string.product_price_) + "${product.price}",
+                                    fontSize = 12.sp,
+                                    color = Color.Gray,
+                                    maxLines = 1
+                                )
+                            }
+                        },
+                        onClick = {
+                            selectedProductName = product.productName
+                            showSelectedItem(
+                                product.productId,
+                                product.productName,
+                                product.price,
+                                product.productQuantity
+                            )
+                            searchQuery = ""
+                            expanded = false
+                        }
+                    )
+                }
             }
         }
     }

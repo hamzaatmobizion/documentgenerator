@@ -1,7 +1,9 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
 import android.annotation.SuppressLint
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -12,16 +14,27 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource.Companion.SideEffect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -64,6 +77,17 @@ fun CompanyScreen(
     val companiesList by companyDataViewModel.getAllCompanies().collectAsStateWithLifecycle(
         emptyList()
     ) // show all list
+    val hideKeyboard = LocalFocusManager.current
+    var searchQuery by remember { mutableStateOf("") }
+    val filterList = remember(searchQuery, companiesList) {
+        if (searchQuery.isBlank()) companiesList
+        else{
+            companiesList.filter {
+                it.companyName.contains(searchQuery, ignoreCase = true)||
+                        it.companyAddress.contains(searchQuery, ignoreCase = true)
+            }
+        }
+    }
 //    val navController= rememberNavController()
 
 
@@ -80,11 +104,20 @@ fun CompanyScreen(
 
 //    }
     SetStatusBarColor(color = Color.White, darkIcons = true)
+    BackHandler (enabled = searchQuery.isNotBlank()){
+        searchQuery = ""
+        hideKeyboard.clearFocus()
+    }
     Column(
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
+            .pointerInput(Unit){
+                detectTapGestures(onTap = {
+                    hideKeyboard.clearFocus()
+                })
+            }
 //            .background(color = colorResource(R.color.main_color))
     ) {
 //        Text("Company Screen", fontSize = 20.sp)
@@ -93,40 +126,71 @@ fun CompanyScreen(
 
 //    Text("Company Id: ${company.companyId}")
 
-        Text(
-            stringResource(R.string.companies_list),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-//            color = colorResource(R.color.text_color),
+//        Text(
+//            stringResource(R.string.companies_list),
+//            fontSize = 20.sp,
+//            fontWeight = FontWeight.Bold,
+////            color = colorResource(R.color.text_color),
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(top = 20.dp, bottom = 20.dp),
+//            textAlign = TextAlign.Center
+//        )
+        OutlinedTextField(value = searchQuery,
+            onValueChange = {searchQuery=it},
+            singleLine = true,
+            readOnly = false,
+            label = { Text("Search company") },
+            placeholder = { Text("Search company...") },
+            trailingIcon = {
+                if (filterList.isEmpty() && searchQuery.isNotEmpty()){
+                    IconButton(onClick = {
+                        searchQuery = ""
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Filled.Close, contentDescription = "clear_search_text")
+                    }
+                }else{
+                    IconButton(onClick = {
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Filled.Search, contentDescription = "search_button")
+                    }
+                }
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 20.dp, bottom = 20.dp),
-            textAlign = TextAlign.Center
+                .padding(start = 15.dp, end = 15.dp, top = 10.dp, bottom = 10.dp)
         )
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
+        if (filterList.isEmpty() && searchQuery.isNotBlank()){
+            Text("No company found")
+        }
+        else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
 //                .background(color = colorResource(R.color.main_color))
 //                .clip(shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
 //                .background(color = colorResource(R.color.background_color))
-                .padding(start = 14.dp, end = 14.dp)
+                    .padding(start = 14.dp, end = 14.dp)
 //                .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
 //                .padding(start = 10.dp, end = 10.dp)
-        ) {
-            items(companiesList.reversed()) { companies ->
+            ) {
+//            items(companiesList.reversed()) { companies ->
+                items(filterList.reversed()) { companies ->
 //                Text("Company ID: ${companies.companyId}")
 //                Text("Company Name: ${companies.companyName}", maxLines = 1)
-                Spacer(modifier = Modifier.height(10.dp))
-                CompaniesRowDesign(
-                    companyName = companies.companyName,
-                    companyAddress = companies.companyAddress,
-                    onClick = {
-                        parentNavController.navigate(NavigationRoutes.AddCompanyScreen + "/${companies.companyId}")
-                    }
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                /*
+                    Spacer(modifier = Modifier.height(5.dp))
+                    CompaniesRowDesign(
+                        companyName = companies.companyName,
+                        companyAddress = companies.companyAddress,
+                        onClick = {
+                            parentNavController.navigate(NavigationRoutes.AddCompanyScreen + "/${companies.companyId}")
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(5.dp))
+                    /*
                 Text(
                     buildAnnotatedString {
                         withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
@@ -175,6 +239,7 @@ fun CompanyScreen(
 
                 Spacer(modifier = Modifier.height(20.dp))
                  */
+                }
             }
         }
     }

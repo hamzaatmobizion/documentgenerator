@@ -1,15 +1,25 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
+import android.annotation.SuppressLint
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.SwipeToDeleteOrderItem
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.OrderItem
 import com.example.documentgenerator.invoicegenerator.module.generateUniqueKey.generateOrderKey
@@ -43,6 +54,7 @@ import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 
 
+@SuppressLint("SuspiciousIndentation")
 @Composable
 fun AddOrderScreen(
     navController: NavController,
@@ -51,11 +63,7 @@ fun AddOrderScreen(
 ) {
 //    var orderKey by remember { mutableStateOf("") }
     // Generate order key only when creating a new order
-    val orderKey = remember {
-        mutableStateOf(
-            orderId?.let { "" } ?: generateOrderKey()
-        )
-    }
+
 
     var customerNote by remember { mutableStateOf("") }
     var selectedCustomerName by remember { mutableStateOf("Customer Name") }
@@ -66,9 +74,15 @@ fun AddOrderScreen(
     var selectedProductQuantity by remember { mutableStateOf(0L) }
     var showCustomersDropDown by remember { mutableStateOf(false) }
     var addItemsDropDown by remember { mutableStateOf(false) }
+
     val hideKeyboard = LocalFocusManager.current
 
     val isEditing = orderId != null
+    val orderKey = remember {
+        mutableStateOf(
+            orderId?.let { "" } ?: generateOrderKey()
+        )
+    }
     val selectedOrder by orderId?.let {
         orderItemDataViewModel.getOrderById(it).collectAsStateWithLifecycle(null)
     } ?: remember { mutableStateOf(null) }
@@ -89,8 +103,18 @@ fun AddOrderScreen(
         }
 //        navController.popBackStack()
     }
-    LaunchedEffect(selectedOrder, existingOrderItems) {
-        if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
+//    LaunchedEffect(selectedOrder, existingOrderItems) {
+//        if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
+//            selectedCustomerName = selectedOrder!!.customerName
+//            customerNote = selectedOrder!!.note
+//            orderKey.value =selectedOrder!!.orderKey
+//            selectedProductItem.clear()
+//            selectedProductItem.addAll(existingOrderItems)
+//            hasLoaded.value = true
+//        }
+//    }
+    LaunchedEffect(selectedOrder) {
+        if (!hasLoaded.value && selectedOrder != null) {
             selectedCustomerName = selectedOrder!!.customerName
             customerNote = selectedOrder!!.note
             orderKey.value =selectedOrder!!.orderKey
@@ -164,23 +188,31 @@ fun AddOrderScreen(
                     }
                     itemsIndexed(
                         selectedProductItem,
-                        key = { index, item -> "${item.productId}_$index" }
+//                        key = { index, item -> "${item.productId}_$index" }
+                        key = { index, item -> item.productId to index }
                     ) { index, selectedProduct ->
                         selectedProduct.description?.let { description ->
                             selectedProduct.price?.let { price ->
                                 selectedProduct.quantity?.let { quantity ->
                                     SwipeToDeleteOrderItem(selectedProduct, onRemove = {
-                                        orderItemDataViewModel.deleteOrderItem(selectedProduct)
-                                        if (orderId != null) {
-                                            orderItemDataViewModel.updateOrderItemData(
-                                                orderId,
-                                                selectedCustomerName,
-                                                customerNote,
-                                                totalAmount,
-                                                selectedProductItem.toList()
-                                            )
-                                        }
+                                        orderItemDataViewModel.deleteOrderItemAndUpdateTotal(
+                                            orderItem = selectedProduct,
+                                            customerName = selectedCustomerName,
+                                            note = customerNote
+                                        )
                                         selectedProductItem.remove(selectedProduct)
+
+//                                        orderItemDataViewModel.deleteOrderItem(selectedProduct)
+//                                        if (orderId != null) {
+//                                            orderItemDataViewModel.updateOrderItemData(
+//                                                orderId,
+//                                                selectedCustomerName,
+//                                                customerNote,
+//                                                totalAmount,
+//                                                selectedProductItem.toList()
+//                                            )
+//                                        }
+//                                        selectedProductItem.remove(selectedProduct)
                                     }) {
                                         ItemsOrderRowDesign(
                                             selectedItemId = selectedProduct.productId,

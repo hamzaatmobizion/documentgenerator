@@ -63,7 +63,7 @@ fun OrderRowDesign(order: Orders, totalAmount: Double, onClick: () -> Unit) {
             if (order.note.isNotEmpty()) {
                 Text("Note: ${order.note}", maxLines = 1)
             }
-            Text("Total amount: ${totalAmount}")
+            Text("Total amount: ${order.totalAmount}")
         }
     }
 }

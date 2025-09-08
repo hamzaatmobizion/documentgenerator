@@ -89,7 +89,7 @@ interface OrderItemsDao {
     @Query("SELECT * FROM orderItem WHERE order_id = :orderId")
     fun getOrderItemsByOrderId(orderId: Int): Flow<List<OrderItem>>
 
-    @Query("DELETE FROM orderItem WHERE order_id = :orderId")
+    @Query("DELETE FROM orderItem WHERE id = :orderId")
     suspend fun deleteOrderItemsByOrderId(orderId: Int)
 
     @Delete

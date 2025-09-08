@@ -1,8 +1,10 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
 import android.annotation.SuppressLint
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,17 +15,31 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SearchBar
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +51,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Order
+import com.example.documentgenerator.invoicegenerator.module.dataclasses.OrderItem
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.OrderRowDesign
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.OrdersRowDesign
@@ -171,6 +188,9 @@ import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDa
 //        }
 //    }
 //}
+
+//----------> working fine with custom search bar
+
 @Composable
 fun OrderScreen(
     navController: NavController,
@@ -179,8 +199,22 @@ fun OrderScreen(
     orderItemsViewModel: OrderItemsDataViewModel = viewModel()
 ) {
     val ordersList by orderItemsViewModel.getAllOrders().collectAsStateWithLifecycle(emptyList())
-    val allOrderItems by orderItemsViewModel.getOrderItems().collectAsState(initial = emptyList())
+    val allOrderItems by orderItemsViewModel.getOrderItems().collectAsStateWithLifecycle(emptyList())
 
+    val hideKeyboard = LocalFocusManager.current
+    var searchQuery by remember { mutableStateOf("") }
+    val filterList = remember (searchQuery, ordersList){
+        if (searchQuery.isBlank()) ordersList
+        else{
+            ordersList.filter {
+                it.orderKey.contains(searchQuery, ignoreCase = true)||
+                        it.customerName.contains(searchQuery, ignoreCase = true)||
+                        it.note.contains(searchQuery,ignoreCase = true)||
+                        it.createdAt.contains(searchQuery, ignoreCase = true)||
+                        it.modifyAt.contains(searchQuery, ignoreCase = true)
+            }
+        }
+    }
     val orderAmounts = remember(ordersList, allOrderItems) {
         ordersList.associateWith { order ->
             allOrderItems
@@ -191,32 +225,72 @@ fun OrderScreen(
 
 
     SetStatusBarColor(color = Color.White, darkIcons = true)
+    BackHandler(enabled = searchQuery.isNotBlank()) {
+        searchQuery = ""
+        hideKeyboard.clearFocus()
+    }
 
     Column(
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = {
+                    hideKeyboard.clearFocus()
+                })
+            }
 //            .background(color = colorResource(R.color.main_color))
     ) {
-        Text(
-            stringResource(R.string.orders_list),
-//            color = colorResource(R.color.text_color),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
+//        Text(
+//            stringResource(R.string.orders_list),
+////            color = colorResource(R.color.text_color),
+//            fontSize = 20.sp,
+//            fontWeight = FontWeight.Bold,
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(top = 20.dp, bottom = 20.dp),
+//            textAlign = TextAlign.Center
+//        )
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            label = { Text("Search order") },
+            placeholder = { Text("Search order...") },
+            singleLine = true,
+            readOnly = false,
+            trailingIcon = {
+                if (searchQuery.isNotBlank() && filterList.isEmpty()) {
+                    IconButton(onClick = {
+                        searchQuery = ""
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Filled.Close, contentDescription = "clear_search_text")
+                    }
+                } else {
+                    IconButton(onClick = {
+                        hideKeyboard.clearFocus()
+                    }) {
+                        Icon(Icons.Outlined.Search, contentDescription = "search_button")
+                    }
+                }
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 20.dp, bottom = 20.dp),
-            textAlign = TextAlign.Center
+                .padding(start = 15.dp, end = 15.dp, top = 10.dp, bottom = 10.dp)
         )
 
+        if (filterList.isEmpty() && searchQuery.isNotBlank()){
+            Text("No order found")
+        }
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
                 .padding(start = 10.dp, end = 10.dp)
         ) {
-            items(ordersList) { order ->
+//            items(ordersList) { order ->
+            items(filterList) { order ->
                 Spacer(modifier = Modifier.height(5.dp))
 
 //                OrderRowDesign(
