@@ -307,6 +307,7 @@ fun AddCompanyScreen(
 //                    navController.popBackStack()
                         }
                     },
+                    enabled = if (companyName.isNotEmpty() && companyAddress.isNotEmpty()) true else false
 //                    colors = ButtonDefaults.buttonColors(
 //                        containerColor = colorResource(R.color.main_color),
 //                        contentColor = colorResource(R.color.text_color),
