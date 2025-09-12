@@ -31,7 +31,7 @@ fun TotalAmount(totalAmount: Double=0.0){
                 .height(13.dp)
 //                .background(color = colorResource(R.color.main_color))
             )
-            Text("$totalAmount", fontSize = 12.sp,fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.40f))
+            Text("%.2f".format(totalAmount), fontSize = 12.sp,fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(.40f))
         }
         Spacer(modifier = Modifier
             .fillMaxWidth()

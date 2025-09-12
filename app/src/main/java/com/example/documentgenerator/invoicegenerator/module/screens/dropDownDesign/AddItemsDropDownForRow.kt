@@ -191,7 +191,7 @@ fun AddItemsDropDown(
             modifier = Modifier
                 .menuAnchor()
                 .fillMaxWidth()
-                .padding(top = 10.dp)
+                .padding(top = 8.dp)
                 .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
                 .clickable { expanded = true }
                 .padding(16.dp)

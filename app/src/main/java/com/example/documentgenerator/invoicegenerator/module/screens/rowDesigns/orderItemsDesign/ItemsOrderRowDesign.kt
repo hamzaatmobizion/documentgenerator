@@ -183,7 +183,7 @@ fun ItemsOrderRowDesign(
 //                    .background(color = colorResource(R.color.main_color))
             )
             Text(
-                "$total",
+                "%.2f".format(total),
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(0.25f)

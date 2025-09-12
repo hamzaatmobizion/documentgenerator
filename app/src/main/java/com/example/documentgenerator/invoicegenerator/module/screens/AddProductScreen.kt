@@ -135,15 +135,6 @@ fun AddProductScreen(
 //                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-//                colors = TextFieldDefaults.colors(
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    focusedIndicatorColor = colorResource(R.color.main_color),
-//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -161,14 +152,6 @@ fun AddProductScreen(
 //                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-//                colors = TextFieldDefaults.colors(
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    focusedIndicatorColor = colorResource(R.color.main_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -185,16 +168,6 @@ fun AddProductScreen(
 //                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-//                colors = TextFieldDefaults.colors(
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    focusedIndicatorColor = colorResource(R.color.main_color),
-//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//
-//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp), placeholder = {
@@ -212,15 +185,6 @@ fun AddProductScreen(
 //                        color = colorResource(R.color.text_color)
                     )
                 }, maxLines = 1,
-//                colors = TextFieldDefaults.colors(
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    focusedIndicatorColor = colorResource(R.color.main_color),
-//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp),
@@ -272,6 +236,7 @@ fun AddProductScreen(
 //                    navController.popBackStack()
                         }
                     },
+                    enabled = if (productName.isNotBlank() && productDescription.isNotBlank() && productPrice.isNotBlank() &&  productQuantity.isNotBlank()) true else false
 //                    colors = ButtonDefaults.buttonColors(containerColor = colorResource(R.color.main_color))
                 ) {
                     Text(

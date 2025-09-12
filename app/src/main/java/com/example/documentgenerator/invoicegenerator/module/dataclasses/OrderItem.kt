@@ -1,10 +1,12 @@
 package com.example.documentgenerator.invoicegenerator.module.dataclasses
 
+import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.parcelize.Parcelize
 
 //@Entity(tableName = "orderItem", foreignKeys = [ForeignKey(
 //    entity = Product::class,
@@ -40,6 +42,7 @@ import androidx.room.PrimaryKey
     ],
     indices = [Index("product_Id"), Index("order_id")]
 )
+@Parcelize
 data class OrderItem(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     @ColumnInfo(name = "order_id") val orderId: Int,       // Foreign key to Order
@@ -48,7 +51,7 @@ data class OrderItem(
     val price: Double? = null,
     val quantity: Long? = null,
     val totalPriceOfEachItem: Double? =null
-)
+): Parcelable
 
 
 @Entity(tableName = "selectedProduct")

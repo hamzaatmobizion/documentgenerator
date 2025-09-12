@@ -168,6 +168,14 @@ fun AddCompanyScreen(
             value = companyDataViewModel.getCompanyById(companyId).firstOrNull()
         }
     }
+
+//    val originalCompanyName = selectedCompany?.companyName ?: ""
+//    val originalCompanyAddress = selectedCompany?.companyAddress ?: ""
+//    val isValidInput =
+//        companyName.isNotBlank() && companyAddress.isNotBlank() // check new inputs are not blank and ignore start or end white space
+//    val isModifiedData =
+//        companyName.trim() != originalCompanyName.trim() || companyAddress.trim() != originalCompanyAddress.trim() // compare original data and new inputs
+//    val enableUpdateButton = if (isEditing) isValidInput && isModifiedData else isValidInput
 //    SetStatusBarColor(color = colorResource(R.color.white), darkIcons = true)
 //    StatusBarTransparent()
 
@@ -307,7 +315,7 @@ fun AddCompanyScreen(
 //                    navController.popBackStack()
                         }
                     },
-                    enabled = if (companyName.isNotEmpty() && companyAddress.isNotEmpty()) true else false
+                    enabled = if (companyName.isNotBlank() && companyAddress.isNotBlank()) true else false
 //                    colors = ButtonDefaults.buttonColors(
 //                        containerColor = colorResource(R.color.main_color),
 //                        contentColor = colorResource(R.color.text_color),

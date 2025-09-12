@@ -1,12 +1,16 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -45,8 +50,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.SwipeToDeleteOrderItem
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.OrderItem
 import com.example.documentgenerator.invoicegenerator.module.generateUniqueKey.generateOrderKey
+import com.example.documentgenerator.invoicegenerator.module.helperFunctions.createPdf
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
 import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.AddItemsDropDown
+import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.CompanyDropDown
 import com.example.documentgenerator.invoicegenerator.module.screens.dropDownDesign.CustomerDropDown
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.ItemsOrderHeaderDesign
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.orderItemsDesign.ItemsOrderRowDesign
@@ -54,7 +61,7 @@ import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.OrderItemsDataViewModel
 
 
-@SuppressLint("SuspiciousIndentation")
+@SuppressLint("SuspiciousIndentation", "RememberReturnType")
 @Composable
 fun AddOrderScreen(
     navController: NavController,
@@ -67,6 +74,11 @@ fun AddOrderScreen(
 
     var customerNote by remember { mutableStateOf("") }
     var selectedCustomerName by remember { mutableStateOf("Customer Name") }
+    var selectedCustomerAddress by remember { mutableStateOf("") }
+    var selectedCustomerContactNumber by remember { mutableStateOf("") }
+    var selectedCompanyName by remember { mutableStateOf("Company Name") }
+    var selectedCompanyAddress by remember { mutableStateOf("") }
+    var selectedCompanyContactNumber by remember { mutableStateOf("") }
     val selectedProductItem = remember { mutableStateListOf<OrderItem>() }
 
     var selectedProductName by remember { mutableStateOf("name") }
@@ -76,6 +88,8 @@ fun AddOrderScreen(
     var addItemsDropDown by remember { mutableStateOf(false) }
 
     val hideKeyboard = LocalFocusManager.current
+    val context = LocalContext.current
+    val activity = context as? Activity
 
     val isEditing = orderId != null
     val orderKey = remember {
@@ -103,21 +117,14 @@ fun AddOrderScreen(
         }
 //        navController.popBackStack()
     }
-//    LaunchedEffect(selectedOrder, existingOrderItems) {
-//        if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
-//            selectedCustomerName = selectedOrder!!.customerName
-//            customerNote = selectedOrder!!.note
-//            orderKey.value =selectedOrder!!.orderKey
-//            selectedProductItem.clear()
-//            selectedProductItem.addAll(existingOrderItems)
-//            hasLoaded.value = true
-//        }
-//    }
-    LaunchedEffect(selectedOrder) {
-        if (!hasLoaded.value && selectedOrder != null) {
+
+    LaunchedEffect(selectedOrder, existingOrderItems) {
+        Log.d("AddOrderScreen", "orderId = ${selectedOrder?.orderId}, selectedOrder = $selectedOrder, items = ${existingOrderItems.size}")
+
+        if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
             selectedCustomerName = selectedOrder!!.customerName
             customerNote = selectedOrder!!.note
-            orderKey.value =selectedOrder!!.orderKey
+            orderKey.value = selectedOrder!!.orderKey
             selectedProductItem.clear()
             selectedProductItem.addAll(existingOrderItems)
             hasLoaded.value = true
@@ -136,13 +143,13 @@ fun AddOrderScreen(
             }) {
         Text(
             if (isEditing)"Modify Order" else "Add Order", fontWeight = FontWeight.Bold, fontSize = 20.sp,
-            modifier = Modifier.padding(top = 50.dp, bottom = 20.dp)
+            modifier = Modifier.padding(top = 50.dp)
         )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 20.dp, start = 10.dp, end = 10.dp)
+                .padding( start = 10.dp, end = 10.dp)
         ) {
             OutlinedTextField(
                 value = orderKey.value,
@@ -153,7 +160,19 @@ fun AddOrderScreen(
                     .fillMaxWidth()
             )
 
-                CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {selectedCustomerName=it})
+//            CompanyDropDown(selectedCompanyName = selectedCompanyName, onCompanySelected = {selectedCompanyName = it})
+            CompanyDropDown(selectedCompanyName = selectedCompanyName, onCompanySelected = {name, address, contactNumber->
+                selectedCompanyName = name
+                selectedCompanyAddress = address
+                selectedCompanyContactNumber = contactNumber
+            })
+
+//            CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {selectedCustomerName=it})
+            CustomerDropDown(selectedCustomerName = selectedCustomerName, onCustomerSelected = {name, address, contactNumber->
+                selectedCustomerName = name
+                selectedCustomerAddress = address
+                selectedCustomerContactNumber = contactNumber
+            })
 
             OutlinedTextField(
                 value = customerNote,
@@ -170,7 +189,7 @@ fun AddOrderScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding()
+//                    .padding()
             )
             AddItemsDropDown { productId, description, price, quantity ->
                 selectedProductItem.add(
@@ -178,10 +197,70 @@ fun AddOrderScreen(
                 )
             }
             if (selectedProductItem.isNotEmpty()) {
-                LazyColumn {
                     val totalAmount = selectedProductItem.sumOf {
                         (it.price ?: 0.0) * (it.quantity ?: 0L)
                     }
+                    Row(modifier = Modifier.fillMaxWidth()) {
+//                            Button(onClick = {
+//
+//                                Toast.makeText(context, "click preview", Toast.LENGTH_SHORT).show()
+//                            }) {
+//                                Text("Preview")
+//                            }
+                        Button(onClick = {
+                            activity?.let {
+                                createPdf(
+                                    activity = it,
+                                    fileName = "invoice_${orderKey.value}",
+                                    orderKey = orderKey.value,
+                                    customerName = selectedCustomerName,
+                                    customerAddress = selectedCustomerAddress,
+                                    customerContactNumber = selectedCustomerContactNumber,
+                                    note = customerNote,
+                                    items = selectedProductItem,
+                                    totalAmount = totalAmount
+                                ) { pdfFile ->
+                                    if (pdfFile != null) {
+                                        Toast.makeText(context, "PDF saved at ${pdfFile.absolutePath}", Toast.LENGTH_LONG).show()
+                                    }
+                                }
+                            }
+                        }) {
+                            Text("Preview")
+                        }
+
+                        SaveOrderItemsButton(onClick = {
+                            hideKeyboard.clearFocus()
+                            if (orderId == null) {
+                                // Insert new order
+                                orderItemDataViewModel.insertOrderItemData(
+                                    selectedCustomerName,
+                                    customerNote,
+                                    totalAmount,
+                                    selectedProductItem.toList()
+                                )
+                            } else {
+                                // Update existing order
+                                orderItemDataViewModel.updateOrderItemData(
+                                    orderId,
+                                    selectedCustomerName,
+                                    customerNote,
+                                    totalAmount,
+                                    selectedProductItem.toList()
+                                )
+                            }
+                            Toast.makeText(context, "Successfully saved", Toast.LENGTH_LONG).show()
+//                            navController.navigate(NavigationRoutes.homeScreen + "/0") {
+////                        popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
+//                                popUpTo(0)
+//                                launchSingleTop = true
+//                            }
+                        })
+                    }
+
+
+
+                LazyColumn (modifier = Modifier.padding(bottom = 40.dp)){
 
                     item {
                         ItemsOrderHeaderDesign()
@@ -236,37 +315,65 @@ fun AddOrderScreen(
                     item {
                         TotalAmount(totalAmount)
                     }
-                    item {
-
-                        SaveOrderItemsButton(onClick = {
-                            hideKeyboard.clearFocus()
-                            if (orderId == null) {
-                                // Insert new order
-                                orderItemDataViewModel.insertOrderItemData(
-                                    selectedCustomerName,
-                                    customerNote,
-                                    totalAmount,
-                                    selectedProductItem.toList()
-                                )
-                            } else {
-                                // Update existing order
-                                orderItemDataViewModel.updateOrderItemData(
-                                    orderId,
-                                    selectedCustomerName,
-                                    customerNote,
-                                    totalAmount,
-                                    selectedProductItem.toList()
-                                )
-                            }
-                            navController.navigate(NavigationRoutes.homeScreen + "/0") {
-//                        popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
-                                popUpTo(0)
-                                launchSingleTop = true
-                            }
-                        })
-
-
-                    }
+//                    item {
+//                        Row(modifier = Modifier.fillMaxWidth()) {
+////                            Button(onClick = {
+////
+////                                Toast.makeText(context, "click preview", Toast.LENGTH_SHORT).show()
+////                            }) {
+////                                Text("Preview")
+////                            }
+//                            Button(onClick = {
+//                                activity?.let {
+//                                    createPdfFromHtml(
+//                                        activity = it,
+//                                        fileName = "invoice_${orderKey.value}",
+//                                        orderKey = orderKey.value,
+//                                        customerName = selectedCustomerName,
+//                                        note = customerNote,
+//                                        items = selectedProductItem,
+//                                        totalAmount = totalAmount
+//                                    ) { pdfFile ->
+//                                        if (pdfFile != null) {
+//                                            Toast.makeText(context, "PDF saved at ${pdfFile.absolutePath}", Toast.LENGTH_LONG).show()
+//                                        }
+//                                    }
+//                                }
+//                            }) {
+//                                Text("Preview")
+//                            }
+//
+//                            SaveOrderItemsButton(onClick = {
+//                            hideKeyboard.clearFocus()
+//                            if (orderId == null) {
+//                                // Insert new order
+//                                orderItemDataViewModel.insertOrderItemData(
+//                                    selectedCustomerName,
+//                                    customerNote,
+//                                    totalAmount,
+//                                    selectedProductItem.toList()
+//                                )
+//                            } else {
+//                                // Update existing order
+//                                orderItemDataViewModel.updateOrderItemData(
+//                                    orderId,
+//                                    selectedCustomerName,
+//                                    customerNote,
+//                                    totalAmount,
+//                                    selectedProductItem.toList()
+//                                )
+//                            }
+//                                Toast.makeText(context, "Successfully saved", Toast.LENGTH_LONG).show()
+////                            navController.navigate(NavigationRoutes.homeScreen + "/0") {
+//////                        popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
+////                                popUpTo(0)
+////                                launchSingleTop = true
+////                            }
+//                        })
+//                        }
+//
+//
+//                    }
                 }
             }
         }

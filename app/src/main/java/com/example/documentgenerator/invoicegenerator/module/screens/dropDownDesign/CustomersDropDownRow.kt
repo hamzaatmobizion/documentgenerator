@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.screens.rowDesigns.CustomersRowDesign
+import com.example.documentgenerator.invoicegenerator.module.viewmodel.CompanyDataViewModel
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.CustomerDataViewModel
 
 @Composable
@@ -336,7 +337,8 @@ fun CustomersDropDownRow(customerDataViewModel: CustomerDataViewModel = viewMode
 @Composable
 fun CustomerDropDown(
     selectedCustomerName: String,
-    onCustomerSelected: (String) -> Unit,
+//    onCustomerSelected: (String) -> Unit,
+    onCustomerSelected: (String, String, String) -> Unit,
     customerDataViewModel: CustomerDataViewModel = viewModel()
 ) {
     val customerList by customerDataViewModel.getAllCustomers()
@@ -367,7 +369,7 @@ fun CustomerDropDown(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp)
+//            .padding(vertical = 8.dp)
     ) {
 //        OutlinedTextField(
 //            value = selectedCustomerName,
@@ -457,7 +459,7 @@ fun CustomerDropDown(
                             }
                         },
                         onClick = {
-                            onCustomerSelected(customer.customerName)
+                            onCustomerSelected(customer.customerName, customer.customerAddress, customer.customerContactNumber)
                             searchQuery = ""
                             expanded = false
                         }

@@ -245,6 +245,7 @@ fun AddCustomerScreen(
 //                    navController.popBackStack()
                         }
                     },
+                    enabled = if (customerName.isNotBlank() && customerAddress.isNotBlank() && customerContactNumber.isNotBlank()) true else false
 //                    colors = ButtonDefaults.buttonColors(
 //                        containerColor = colorResource(R.color.main_color),
 //                        contentColor = colorResource(R.color.text_color)
