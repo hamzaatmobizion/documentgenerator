@@ -19,7 +19,8 @@ import kotlinx.coroutines.launch
 data class Company(
     @PrimaryKey(autoGenerate = true) var companyId: Int = 0,
     @ColumnInfo(name = "company_name") var companyName: String,
-    @ColumnInfo(name = "company_address") var companyAddress: String
+    @ColumnInfo(name = "company_address") var companyAddress: String,
+    @ColumnInfo(name = "company_contact_number") var companyContactNumber: String
 )
 
 //class CompanyDataViewModel : ViewModel() {

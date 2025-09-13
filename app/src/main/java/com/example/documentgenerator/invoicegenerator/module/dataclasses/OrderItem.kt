@@ -50,7 +50,8 @@ data class OrderItem(
     val description: String? = null,
     val price: Double? = null,
     val quantity: Long? = null,
-    val totalPriceOfEachItem: Double? =null
+    val totalPriceOfEachItem: Double? =null,
+    val productImageUri: String? = null
 ): Parcelable
 
 

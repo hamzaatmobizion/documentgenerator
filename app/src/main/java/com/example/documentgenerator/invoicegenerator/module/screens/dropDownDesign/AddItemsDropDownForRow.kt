@@ -164,7 +164,7 @@ fun AddItemsDropDownForRow(productDataViewModel: ProductDataViewModel = viewMode
 @Composable
 fun AddItemsDropDown(
     productDataViewModel: ProductDataViewModel = viewModel(),
-    showSelectedItem: (Int, String, Double, Long) -> Unit
+    showSelectedItem: (Int, String, Double, Long, String?) -> Unit
 ) {
     val productList by productDataViewModel.getAllProducts()
         .collectAsStateWithLifecycle(emptyList())
@@ -272,7 +272,8 @@ fun AddItemsDropDown(
                                 product.productId,
                                 product.productName,
                                 product.price,
-                                product.productQuantity
+                                product.productQuantity,
+                                product.productImageUri
                             )
                             searchQuery = ""
                             expanded = false

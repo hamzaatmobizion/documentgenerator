@@ -4,6 +4,8 @@
     <string name="company_name">"Company Name "</string>
     <string name="company_address_">"Company Address: "</string>
     <string name="company_address">"Company Address "</string>
+    <string name="company_contact_number">"Company Address "</string>
+    <string name="company_contact_number_">"Company Contact Number: "</string>
     <string name="companies_list">Companies List</string>
     <string name="edit_company_data">Edit Company Data</string>
     <string name="add_company_data">Add Company Data</string>

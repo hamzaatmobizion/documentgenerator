@@ -13,7 +13,8 @@ data class Product(
     @ColumnInfo(name = "product_name") val productName: String,
    @ColumnInfo(name = "description") val productDescription: String,
    @ColumnInfo(name = "price") val price: Double,
-   @ColumnInfo(name = "product_quantity") val productQuantity: Long
+   @ColumnInfo(name = "product_quantity") val productQuantity: Long,
+  @ColumnInfo(name = "product_image_uri") val productImageUri: String? = null  // NEW FIELD
 )
 //class ProductDataViewModel : ViewModel() {
 //    private val _sharedData = MutableStateFlow<Product?>(null)

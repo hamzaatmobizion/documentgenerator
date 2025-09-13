@@ -78,6 +78,11 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.6.0") // or latest version
     implementation("androidx.compose.material3:material3:1.2.1")
 
+    //camera gallery
+    implementation("com.google.accompanist:accompanist-permissions:0.37.3")
+    implementation("io.coil-kt:coil-compose:2.5.0") // or latest
+
+
 
 
 }

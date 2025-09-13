@@ -115,6 +115,7 @@ fun CompaniesRowDesign(
     modifier: Modifier = Modifier,
     companyName: String,
     companyAddress: String,
+    companyContactNumber: String,
     onClick: () -> Unit
 ) {
     Card(shape = RoundedCornerShape(10.dp),
@@ -162,20 +163,26 @@ fun CompaniesRowDesign(
 //                .fillMaxWidth()
 //                .height(4.dp)
 //            )
-            Row {
+//            Row {
                 Text(
                     stringResource(R.string.company_address_) + companyAddress, maxLines = 1
 //                    fontSize = 12.sp,
 //                    fontWeight = FontWeight.SemiBold,
 //                    color = colorResource(R.color.text_color)
                 )
+            Text(
+                stringResource(R.string.company_contact_number_) + companyContactNumber, maxLines = 1
+//                    fontSize = 12.sp,
+//                    fontWeight = FontWeight.SemiBold,
+//                    color = colorResource(R.color.text_color)
+            )
 //                Text(
 //                    companyAddress,
 ////                    fontSize = 12.sp,
 ////                    color = colorResource(R.color.text_color),
 //                    maxLines = 1
 //                )
-            }
+//            }
 //            Spacer(
 //                modifier = Modifier
 //                .fillMaxWidth()

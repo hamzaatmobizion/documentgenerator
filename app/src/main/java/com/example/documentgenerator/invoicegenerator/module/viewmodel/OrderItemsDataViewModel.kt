@@ -108,7 +108,12 @@ class OrderItemsDataViewModel : ViewModel() {
 
     // Insert new order with items
     fun insertOrderItemData(
+        companyName: String,
+        companyAddress: String,
+        companyContactNumber: String,
         customerName: String,
+        customerAddress: String,
+        customerContactNumber : String,
         note: String,
         totalAmount :Double,
         items: List<OrderItem>
@@ -118,7 +123,12 @@ class OrderItemsDataViewModel : ViewModel() {
             val currentTime = formatDate(System.currentTimeMillis())
             val orderId = orderItemDataDao.insertOrder(
                 Orders(
+                    companyName = companyName,
+                    companyAddress = companyAddress,
+                    companyContactNumber = companyContactNumber,
                     customerName = customerName,
+                    customerAddress = customerAddress,
+                    customerContactNumber = customerContactNumber,
                     note = note,
                     orderKey = orderKey,
                     createdAt = currentTime,
@@ -153,7 +163,12 @@ class OrderItemsDataViewModel : ViewModel() {
 //    }
     fun updateOrderItemData(
         orderId: Int,
+        companyName: String,
+        companyAddress: String,
+        companyContactNumber: String,
         customerName: String,
+        customerAddress: String,
+        customerContactNumber : String,
         note: String,
         totalAmount: Double,
         items: List<OrderItem>
@@ -161,7 +176,12 @@ class OrderItemsDataViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             val existingOrder = orderItemDataDao.getOrderByIdOnce(orderId)
             val updatedOder = existingOrder.copy(
+                companyName = companyName,
+                companyAddress = companyAddress,
+                companyContactNumber = companyContactNumber,
                 customerName = customerName,
+                customerAddress = customerAddress,
+                customerContactNumber = customerContactNumber,
                 note = note,
                 totalAmount = totalAmount,
                 modifyAt = formatDate(System.currentTimeMillis())
@@ -240,7 +260,12 @@ class OrderItemsDataViewModel : ViewModel() {
 
     fun deleteOrderItemAndUpdateTotal(
         orderItem: OrderItem,
+        companyName: String,
+        companyAddress: String,
+        companyContactNumber: String,
         customerName: String,
+        customerAddress: String,
+        customerContactNumber : String,
         note: String
     ) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -264,7 +289,12 @@ class OrderItemsDataViewModel : ViewModel() {
 
             //  Safety check
             val updatedOrder = existingOrder.copy(
+                companyName = companyName,
+                companyAddress = companyAddress,
+                companyContactNumber = companyContactNumber,
                 customerName = customerName,
+                customerAddress = customerAddress,
+                customerContactNumber = customerContactNumber,
                 note = note,
                 totalAmount = updatedTotal,
                 modifyAt = formatDate(System.currentTimeMillis())

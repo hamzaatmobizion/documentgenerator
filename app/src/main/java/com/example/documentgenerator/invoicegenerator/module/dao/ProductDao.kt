@@ -24,8 +24,8 @@ interface ProductDao {
     @Query("SELECT * FROM product WHERE productId=:product_id AND product_name LIKE  :product_name")
     fun loadProductByIdAndName(product_id:Int ,product_name: String):Product
 
-    @Query("UPDATE product SET product_name=:productName, description=:productDescription, price=:productPrice, product_quantity=:productQuantity WHERE productId=:product_id ")
-    fun updateProductData(product_id:Int,productName:String,productDescription:String,productPrice:Float, productQuantity:Long)
+    @Query("UPDATE product SET product_name=:productName, description=:productDescription, price=:productPrice, product_quantity=:productQuantity, product_image_uri=:productImageUri WHERE productId=:product_id ")
+    fun updateProductData(product_id:Int,productName:String,productDescription:String,productPrice:Float, productQuantity:Long, productImageUri: String?)
 
     @Insert
     fun insetProduct(product: Product)

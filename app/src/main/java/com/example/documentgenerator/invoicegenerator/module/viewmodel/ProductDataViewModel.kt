@@ -1,5 +1,6 @@
 package com.example.documentgenerator.invoicegenerator.module.viewmodel
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.documentgenerator.invoicegenerator.MyApplication
@@ -28,7 +29,8 @@ class ProductDataViewModel : ViewModel() {
         productName: String,
         productDescription: String,
         productPrice: Double,
-        productQuantity: Long
+        productQuantity: Long,
+        productImageUri: Uri?
     ) {
         viewModelScope.launch(Dispatchers.IO) {
             productDaoData.insetProduct(
@@ -36,7 +38,8 @@ class ProductDataViewModel : ViewModel() {
                     productName = productName,
                     productDescription = productDescription,
                     price = productPrice,
-                    productQuantity = productQuantity
+                    productQuantity = productQuantity,
+                    productImageUri = productImageUri?.toString()
                 )
             )
         }
@@ -71,7 +74,8 @@ class ProductDataViewModel : ViewModel() {
         productName: String,
         productDescription: String,
         productPrice: Float,
-        productQuantity: Long
+        productQuantity: Long,
+        productImageUri: Uri?
     ) {
         viewModelScope.launch(Dispatchers.IO) {
             productDaoData.updateProductData(
@@ -79,7 +83,8 @@ class ProductDataViewModel : ViewModel() {
                 productName = productName,
                 productDescription = productDescription,
                 productPrice = productPrice,
-                productQuantity = productQuantity
+                productQuantity = productQuantity,
+                productImageUri = productImageUri?.toString()
             )
         }
     }

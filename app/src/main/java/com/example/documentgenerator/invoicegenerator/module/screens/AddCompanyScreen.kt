@@ -161,6 +161,7 @@ fun AddCompanyScreen(
 
     var companyName by remember { mutableStateOf("") }
     var companyAddress by remember { mutableStateOf("") }
+    var companyContactNumber by remember { mutableStateOf("") }
 
     // Load company by ID if editing
     val selectedCompany by produceState<Company?>(initialValue = null, companyId) {
@@ -183,6 +184,7 @@ fun AddCompanyScreen(
     LaunchedEffect(key1 = selectedCompany?.companyId) {
         companyName = selectedCompany?.companyName ?: ""
         companyAddress = selectedCompany?.companyAddress ?: ""
+        companyContactNumber = selectedCompany?.companyContactNumber?:""
     }
 
     BackHandler {
@@ -258,15 +260,20 @@ fun AddCompanyScreen(
 //                        color = colorResource(R.color.text_color)
                     )
                 },
-//                colors = TextFieldDefaults.colors(
-//                    focusedContainerColor = colorResource(R.color.background_color),
-//                    unfocusedContainerColor = colorResource(R.color.main_color),
-//                    focusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedTextColor = colorResource(R.color.text_color),
-//                    unfocusedIndicatorColor = colorResource(R.color.main_color),
-//                    focusedIndicatorColor = colorResource(R.color.main_color),
-//                    cursorColor = colorResource(R.color.text_color)
-//                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp, start = 20.dp, end = 20.dp)
+            )
+            OutlinedTextField(
+                value = companyContactNumber,
+                onValueChange = { companyContactNumber = it },
+                singleLine = true,
+                label = {
+                    Text(
+                        stringResource(R.string.company_contact_number),
+//                        color = colorResource(R.color.text_color)
+                    )
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp, start = 20.dp, end = 20.dp)
@@ -281,17 +288,18 @@ fun AddCompanyScreen(
                 Button(
                     onClick = {
                         hideKeyboard.clearFocus()
-                        if (companyName.isNotEmpty() && companyAddress.isNotEmpty()) {
+                        if (companyName.isNotEmpty() && companyAddress.isNotEmpty() && companyContactNumber.isNotEmpty()) {
                             if (isEditing) {
                                 selectedCompany?.let {
                                     companyDataViewModel.updateCompanyData(
                                         companyId = it.companyId,
                                         companyName = companyName,
-                                        companyAddress = companyAddress
+                                        companyAddress = companyAddress,
+                                        companyContactNumber = companyContactNumber
                                     )
                                 }
                             } else {
-                                companyDataViewModel.insertCompanyData(companyName, companyAddress)
+                                companyDataViewModel.insertCompanyData(companyName, companyAddress, companyContactNumber)
                             }
 //                    if (isEditing) {
 //                        companyDataViewModel.updateCompanyData(

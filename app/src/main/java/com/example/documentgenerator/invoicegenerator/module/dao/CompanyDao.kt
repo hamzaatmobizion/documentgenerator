@@ -30,8 +30,8 @@ interface CompanyDao {
     @Insert
     fun insertCompany( company: Company)
 
-    @Query("UPDATE company SET company_name=:companyName, company_address=:companyAddress WHERE companyId=:companyId ")
-    fun updateCompanyData(companyId:Int,companyName: String,companyAddress:String )
+    @Query("UPDATE company SET company_name=:companyName, company_address=:companyAddress, company_contact_number=:companyContactNumber WHERE companyId=:companyId ")
+    fun updateCompanyData(companyId:Int,companyName: String,companyAddress:String , companyContactNumber: String)
 
     @Delete
     fun delete(company:Company)

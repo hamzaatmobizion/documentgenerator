@@ -20,7 +20,12 @@ data class Order(
 @Entity(tableName = "orders")
 data class Orders(
    @PrimaryKey(autoGenerate = true) val orderId: Int = 0,
+   @ColumnInfo("company_name") val companyName: String,
+   @ColumnInfo("company_address") val companyAddress: String,
+   @ColumnInfo("company_contact_number") val companyContactNumber: String,
    @ColumnInfo("customer_name") val customerName: String,
+   @ColumnInfo("customer_address") val customerAddress: String,
+   @ColumnInfo("customer_contact_number") val customerContactNumber: String,
    @ColumnInfo("note") val note: String,
    @ColumnInfo("order_key") val orderKey: String,
    @ColumnInfo("created_at") val createdAt :String = formatDate(System.currentTimeMillis()),

@@ -84,14 +84,15 @@ fun CompanyScreen(
         else{
             companiesList.filter {
                 it.companyName.contains(searchQuery, ignoreCase = true)||
-                        it.companyAddress.contains(searchQuery, ignoreCase = true)
+                        it.companyAddress.contains(searchQuery, ignoreCase = true )||
+                        it.companyContactNumber.contains(searchQuery, ignoreCase = true)
             }
         }
     }
 //    val navController= rememberNavController()
 
 
-    val company = Company(companyName = companyName, companyAddress = companyAddress)
+//    val company = Company(companyName = companyName, companyAddress = companyAddress)
 //    LaunchedEffect(Unit) {
 //        companyDataViewModel.updateCompanyData(company) // working without Dao
 
@@ -185,6 +186,7 @@ fun CompanyScreen(
                     CompaniesRowDesign(
                         companyName = companies.companyName,
                         companyAddress = companies.companyAddress,
+                        companyContactNumber = companies.companyContactNumber,
                         onClick = {
                             parentNavController.navigate(NavigationRoutes.AddCompanyScreen + "/${companies.companyId}")
                         }

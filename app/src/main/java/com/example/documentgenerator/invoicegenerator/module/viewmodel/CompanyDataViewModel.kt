@@ -28,7 +28,7 @@ class CompanyDataViewModel : ViewModel() {
 //        _sharedData.value = data
 //    }
 
-    fun insertCompanyData(companyName: String, companyAddress: String) {
+    fun insertCompanyData(companyName: String, companyAddress: String, companyContactNumber : String) {
         viewModelScope.launch(Dispatchers.IO) {
 //            val existing = companydata.getCompanyByName(companyName)
 //
@@ -37,7 +37,8 @@ class CompanyDataViewModel : ViewModel() {
             companyDaoData.insertCompany(
                 Company(
                     companyName = companyName,
-                    companyAddress = companyAddress
+                    companyAddress = companyAddress,
+                    companyContactNumber = companyContactNumber
                 )
             )
 //            }
@@ -60,17 +61,17 @@ class CompanyDataViewModel : ViewModel() {
 
     }
 
-    fun deleteCompanyData(companyId: Int, companyName: String, companyAddress: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            companyDaoData.delete(
-                Company(
-                    companyId = companyId,
-                    companyName = companyName,
-                    companyAddress = companyAddress
-                )
-            )
-        }
-    }
+//    fun deleteCompanyData(companyId: Int, companyName: String, companyAddress: String) {
+//        viewModelScope.launch(Dispatchers.IO) {
+//            companyDaoData.delete(
+//                Company(
+//                    companyId = companyId,
+//                    companyName = companyName,
+//                    companyAddress = companyAddress
+//                )
+//            )
+//        }
+//    }
 
     fun deleteByCompanyName(companyName: String) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -85,9 +86,9 @@ class CompanyDataViewModel : ViewModel() {
         }
     }
 
-    fun updateCompanyData(companyId: Int, companyName: String, companyAddress: String) {
+    fun updateCompanyData(companyId: Int, companyName: String, companyAddress: String, companyContactNumber: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            companyDaoData.updateCompanyData(companyId, companyName, companyAddress)
+            companyDaoData.updateCompanyData(companyId, companyName, companyAddress, companyContactNumber)
         }
     }
 

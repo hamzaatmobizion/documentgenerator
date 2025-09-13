@@ -1,14 +1,20 @@
 package com.example.documentgenerator.invoicegenerator.module.screens
 
+import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -21,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +36,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,6 +47,8 @@ import androidx.navigation.NavController
 import androidx.room.util.wrapMappedColumns
 import com.example.documentgenerator.R
 import com.example.documentgenerator.invoicegenerator.module.dataclasses.Product
+import com.example.documentgenerator.invoicegenerator.module.dialogBox.ImagePickerDialog
+import com.example.documentgenerator.invoicegenerator.module.helperFunctions.loadImageBitmapFromUri
 import com.example.documentgenerator.invoicegenerator.module.navigation.NavigationRoutes
 import com.example.documentgenerator.invoicegenerator.module.statusbarTransparent.SetStatusBarColor
 import com.example.documentgenerator.invoicegenerator.module.viewmodel.ProductDataViewModel
@@ -64,8 +74,10 @@ fun AddProductScreen(
         }
     }
 
-    var context = LocalContext.current
+    val context = LocalContext.current
     val hideKeyboard = LocalFocusManager.current
+    val showImagePickerDialog = remember { mutableStateOf(false) }
+    var imageUri by rememberSaveable { mutableStateOf<Uri?>(null) }
 
     SetStatusBarColor(color = Color.White, darkIcons = true)
     BackHandler {
@@ -86,11 +98,17 @@ fun AddProductScreen(
             productDescription = selectedProduct!!.productDescription
             productPrice = selectedProduct!!.price.toString()
             productQuantity = selectedProduct!!.productQuantity.toString()
+            imageUri = selectedProduct!!.productImageUri?.let { Uri.parse(it) }
+            Log.d("ImageDebug", "Loaded URI: ${selectedProduct!!.productImageUri?.let { Uri.parse(it) }}")
+
         } else {
             productName = ""
             productDescription = ""
             productPrice = ""
             productQuantity = ""
+            imageUri = selectedProduct?.productImageUri?.let { Uri.parse(it) }
+
+
         }
     }
     Column(
@@ -113,7 +131,7 @@ fun AddProductScreen(
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 50.dp, bottom = 20.dp),
+                .padding(top = 50.dp,),
 //                .background(color = colorResource(R.color.main_color)),
             textAlign = TextAlign.Center
         )
@@ -122,6 +140,64 @@ fun AddProductScreen(
                 .fillMaxSize()
 //                .background(color = colorResource(R.color.background_color))
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(),
+//                    .clickable { showImagePickerDialog.value = true },
+                contentAlignment = Alignment.Center
+            ) {
+//                val imageBitmap = remember(imageUri) {
+//                    val uri = try {
+//                        Uri.parse(imageUri.toString())
+//                    } catch (e: Exception) {
+//                        null
+//                    }
+//                    uri?.let { loadImageBitmapFromUri(context, it) }
+//                }
+                val bitmap = imageUri?.let { loadImageBitmapFromUri(context, it) }
+                Log.d("ImageLoader", "Loaded bitmap is null: ${bitmap == null}")
+                val imageBitmap = remember(imageUri) {
+                    imageUri?.let { loadImageBitmapFromUri(context, it) }
+                }
+
+
+                if (imageBitmap != null) {
+                    Image(
+                        bitmap = imageBitmap,
+                        contentDescription = "Product Image",
+                        modifier = Modifier
+                            .size(200.dp)
+                            .padding(top = 10.dp)
+                            .clickable { showImagePickerDialog.value = true },
+//                        contentScale = ContentScale.Crop
+                    )
+                } else {
+                    Image(
+                        painter = painterResource(R.drawable.baseline_upload_24),
+                        contentDescription = "Default Image",
+                        modifier = Modifier
+                            .size(200.dp)
+                            .padding(top = 10.dp)
+                            .clickable { showImagePickerDialog.value = true }
+                    )
+                }
+
+
+
+
+//                Image(
+//                    painter = rememberAsyncImagePainter(
+//                        model = imageUri.value ?: R.drawable.baseline_upload_24
+//                    ),
+//                    contentDescription = "Product Image",
+//                    modifier = Modifier
+//                        .width(200.dp)
+//                        .height(200.dp)
+//                        .padding(top = 10.dp)
+//                        .clickable { showImagePickerDialog.value = true },
+//                )
+            }
+
 
             OutlinedTextField(
                 value = productName,
@@ -137,7 +213,7 @@ fun AddProductScreen(
                 }, maxLines = 1,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp, start = 20.dp, end = 20.dp)
+                    .padding(top = 5.dp, start = 20.dp, end = 20.dp)
 
             )
 
@@ -154,7 +230,7 @@ fun AddProductScreen(
                 }, maxLines = 1,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp, start = 20.dp, end = 20.dp)
+                    .padding(top = 5.dp, start = 20.dp, end = 20.dp)
             )
 
             OutlinedTextField(
@@ -170,7 +246,7 @@ fun AddProductScreen(
                 }, maxLines = 1,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp, start = 20.dp, end = 20.dp), placeholder = {
+                    .padding(top = 5.dp, start = 20.dp, end = 20.dp), placeholder = {
                     Text("e.g., 99.99", color = Color.LightGray)
                 }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
@@ -187,7 +263,7 @@ fun AddProductScreen(
                 }, maxLines = 1,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp, start = 20.dp, end = 20.dp),
+                    .padding(top = 5.dp, start = 20.dp, end = 20.dp),
                 placeholder = {
                     Text("0", color = Color.LightGray)
                 }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
@@ -214,7 +290,8 @@ fun AddProductScreen(
                                         productName = productName,
                                         productDescription = productDescription,
                                         productPrice = productPrice.toFloat(),
-                                        productQuantity = productQuantity.toLong()
+                                        productQuantity = productQuantity.toLong(),
+                                        productImageUri = imageUri.let { Uri.parse(it.toString()) }
                                     )
                                 }
                             } else {
@@ -223,7 +300,8 @@ fun AddProductScreen(
                                     productName = productName,
                                     productDescription = productDescription,
                                     productPrice = productPrice.toDouble(),
-                                    productQuantity = productQuantity.toLong()
+                                    productQuantity = productQuantity.toLong(),
+                                    productImageUri = imageUri?.let { Uri.parse(it.toString()) }
                                 )
                             }
 //                    Toast.makeText(context, "Product added", Toast.LENGTH_SHORT).show()
@@ -266,6 +344,28 @@ fun AddProductScreen(
                     }
                 }
             }
+            if (showImagePickerDialog.value) {
+                ImagePickerDialog(onDismiss = {showImagePickerDialog.value = false}, onImagePicked = {uri ->
+                    imageUri = uri
+                })
+            }
+//            if (showImagePickerDialog.value) {
+//                ImagePickerDialog(
+//                    onDismiss = { showImagePickerDialog.value = false },
+//                    onCameraClick = {
+//                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)
+//                            == PackageManager.PERMISSION_GRANTED
+//                        ) {
+//                            launcherCamera.launch()
+//                        } else {
+//                            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+//                        }
+//                    },
+//                    onGalleryClick = {
+//                        launcherGallery.launch("image/*")
+//                    }
+//                )
+//            }
         }
     }
 }

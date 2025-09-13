@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -90,6 +92,7 @@ fun AddOrderScreen(
     val hideKeyboard = LocalFocusManager.current
     val context = LocalContext.current
     val activity = context as? Activity
+    var isLoading by remember { mutableStateOf(false) }
 
     val isEditing = orderId != null
     val orderKey = remember {
@@ -122,7 +125,10 @@ fun AddOrderScreen(
         Log.d("AddOrderScreen", "orderId = ${selectedOrder?.orderId}, selectedOrder = $selectedOrder, items = ${existingOrderItems.size}")
 
         if (!hasLoaded.value && selectedOrder != null && existingOrderItems.isNotEmpty()) {
+            selectedCompanyName = selectedOrder!!.companyName
             selectedCustomerName = selectedOrder!!.customerName
+            selectedCustomerAddress = selectedOrder!!.customerAddress
+            selectedCustomerContactNumber = selectedOrder!!.customerContactNumber
             customerNote = selectedOrder!!.note
             orderKey.value = selectedOrder!!.orderKey
             selectedProductItem.clear()
@@ -191,9 +197,9 @@ fun AddOrderScreen(
                     .fillMaxWidth()
 //                    .padding()
             )
-            AddItemsDropDown { productId, description, price, quantity ->
+            AddItemsDropDown { productId, description, price, quantity , productImage->
                 selectedProductItem.add(
-                    OrderItem(orderId = 0, productId = productId, description = description, price = price, quantity = 1)
+                    OrderItem(orderId = 0, productId = productId, description = description, price = price, quantity = 1, productImageUri = productImage)
                 )
             }
             if (selectedProductItem.isNotEmpty()) {
@@ -201,12 +207,6 @@ fun AddOrderScreen(
                         (it.price ?: 0.0) * (it.quantity ?: 0L)
                     }
                     Row(modifier = Modifier.fillMaxWidth()) {
-//                            Button(onClick = {
-//
-//                                Toast.makeText(context, "click preview", Toast.LENGTH_SHORT).show()
-//                            }) {
-//                                Text("Preview")
-//                            }
                         Button(onClick = {
                             activity?.let {
                                 createPdf(
@@ -225,7 +225,8 @@ fun AddOrderScreen(
                                     }
                                 }
                             }
-                        }) {
+                        },
+                            ) {
                             Text("Preview")
                         }
 
@@ -234,7 +235,12 @@ fun AddOrderScreen(
                             if (orderId == null) {
                                 // Insert new order
                                 orderItemDataViewModel.insertOrderItemData(
+                                    selectedCompanyName,
+                                    selectedCompanyAddress,
+                                    selectedCompanyContactNumber,
                                     selectedCustomerName,
+                                    selectedCustomerAddress,
+                                    selectedCustomerContactNumber,
                                     customerNote,
                                     totalAmount,
                                     selectedProductItem.toList()
@@ -243,7 +249,12 @@ fun AddOrderScreen(
                                 // Update existing order
                                 orderItemDataViewModel.updateOrderItemData(
                                     orderId,
+                                    selectedCompanyName,
+                                    selectedCompanyAddress,
+                                    selectedCompanyContactNumber,
                                     selectedCustomerName,
+                                    selectedCustomerAddress,
+                                    selectedCustomerContactNumber,
                                     customerNote,
                                     totalAmount,
                                     selectedProductItem.toList()
@@ -276,7 +287,12 @@ fun AddOrderScreen(
                                     SwipeToDeleteOrderItem(selectedProduct, onRemove = {
                                         orderItemDataViewModel.deleteOrderItemAndUpdateTotal(
                                             orderItem = selectedProduct,
+                                            companyName = selectedCompanyName,
+                                            companyAddress = selectedCompanyAddress,
+                                            companyContactNumber = selectedCompanyContactNumber,
                                             customerName = selectedCustomerName,
+                                            customerAddress = selectedCustomerAddress,
+                                            customerContactNumber = selectedCustomerContactNumber,
                                             note = customerNote
                                         )
                                         selectedProductItem.remove(selectedProduct)
@@ -315,65 +331,6 @@ fun AddOrderScreen(
                     item {
                         TotalAmount(totalAmount)
                     }
-//                    item {
-//                        Row(modifier = Modifier.fillMaxWidth()) {
-////                            Button(onClick = {
-////
-////                                Toast.makeText(context, "click preview", Toast.LENGTH_SHORT).show()
-////                            }) {
-////                                Text("Preview")
-////                            }
-//                            Button(onClick = {
-//                                activity?.let {
-//                                    createPdfFromHtml(
-//                                        activity = it,
-//                                        fileName = "invoice_${orderKey.value}",
-//                                        orderKey = orderKey.value,
-//                                        customerName = selectedCustomerName,
-//                                        note = customerNote,
-//                                        items = selectedProductItem,
-//                                        totalAmount = totalAmount
-//                                    ) { pdfFile ->
-//                                        if (pdfFile != null) {
-//                                            Toast.makeText(context, "PDF saved at ${pdfFile.absolutePath}", Toast.LENGTH_LONG).show()
-//                                        }
-//                                    }
-//                                }
-//                            }) {
-//                                Text("Preview")
-//                            }
-//
-//                            SaveOrderItemsButton(onClick = {
-//                            hideKeyboard.clearFocus()
-//                            if (orderId == null) {
-//                                // Insert new order
-//                                orderItemDataViewModel.insertOrderItemData(
-//                                    selectedCustomerName,
-//                                    customerNote,
-//                                    totalAmount,
-//                                    selectedProductItem.toList()
-//                                )
-//                            } else {
-//                                // Update existing order
-//                                orderItemDataViewModel.updateOrderItemData(
-//                                    orderId,
-//                                    selectedCustomerName,
-//                                    customerNote,
-//                                    totalAmount,
-//                                    selectedProductItem.toList()
-//                                )
-//                            }
-//                                Toast.makeText(context, "Successfully saved", Toast.LENGTH_LONG).show()
-////                            navController.navigate(NavigationRoutes.homeScreen + "/0") {
-//////                        popUpTo(NavigationRoutes.homeScreen) { inclusive = true }
-////                                popUpTo(0)
-////                                launchSingleTop = true
-////                            }
-//                        })
-//                        }
-//
-//
-//                    }
                 }
             }
         }
